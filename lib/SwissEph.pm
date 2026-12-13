@@ -2489,11 +2489,6 @@ Swiss Ephemeris Mailing list: swisseph@groups.io
 
 =item *
 
-Description of Rüdiger Plantiko's Perl wrapper for the Swiss Ephemeris 
-(in german language): http://www.astrotexte.ch/sources/swe_perl.html
-
-=item *
-
 Perl XS documentation: perlxs, perlxstuts, perlguts, perlapi 
 
 =back
