@@ -93,3 +93,12 @@ Updated on 13 Dec 2026, Swiss Ephemeris 3.00.01, module version 3.00.01:
   swe_set_ayanamsa(), swe_pheno_ut() as swe_pheno().
 - tests: expected values updated to Swiss Ephemeris 3.00.01; new test
   file t/se3.t.
+
+Updated on 13 Dec 2026, Swiss Ephemeris 3.01.00, module version 3.01.00:
+- swephexp.h from Swiss Ephemeris 3.01.00. The module needs libswe 3.01.00.
+  The constants and the functions swe_X() are unchanged.
+- The new context functions swe_ctx_X() of 3.01.00 are not wrapped.
+- Changed behaviour of the library (release notes, chapter 28.3 of
+  swephprg3): the eclipse, occultation, rise and set, Gauquelin sector and
+  heliacal functions no longer change the geographic position set with
+  swe_set_topo(); programs that relied on this must call swe_set_topo().

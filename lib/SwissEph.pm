@@ -60,7 +60,7 @@ use warnings;
 
 require Exporter;
 
-our $VERSION = "3.00.01";
+our $VERSION = "3.01.00";
 
 our @ISA = qw(Exporter);
 
@@ -220,7 +220,7 @@ sub swe_version
   return $hp;
 }
 
-# Constants, generated from swephexp.h of Swiss Ephemeris 3.00.01
+# Constants, generated from swephexp.h of Swiss Ephemeris 3.01.00
 
 
 # **********************************************************

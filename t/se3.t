@@ -1,4 +1,4 @@
-# Tests for Swiss Ephemeris 3.00.01: version, constants, exports and the
+# Tests for Swiss Ephemeris 3 (module 3.00.01 and later): version, constants, exports and the
 # functions added in perl-sweph 3.00.01.
 # The expected values were computed in C with libswe 3.00.01 (13 Dec 2026).
 use strict;
@@ -10,7 +10,7 @@ SwissEph::swe_set_ephe_path("");
 # versions
 #------------------------------------------------------------------------
 my $v = swe_version();
-is($v->{version_sweperl}, "3.00.01", "swe_version()->version_sweperl");
+is($v->{version_sweperl}, "3.01.00", "swe_version()->version_sweperl");
 like($v->{version_swisseph}, qr/^3\./, "swe_version()->version_swisseph is SE3");
 #------------------------------------------------------------------------
 # every exported name must be defined (an exported but undefined

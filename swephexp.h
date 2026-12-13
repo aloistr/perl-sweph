@@ -590,6 +590,17 @@ extern "C" {
 #define SEMOD_DELTAT_DEFAULT   SEMOD_DELTAT_STEPHENSON_ETC_2020
 
 /**************************************************************
+ * Context API (since 3.01.00). A context is one state of the library: its
+ * settings (ephemeris path, observer, sidereal mode etc.), open files and
+ * computed positions. swe_ctx_new() creates a context, swe_ctx_free() ends
+ * it. A context is independent of all other contexts and of the default
+ * state of the calling thread, which the functions without a context use.
+ * A context must not be used by two threads at the same time.
+ * The structure is internal (struct swe_data, sweph.h).
+ ************************************************************/
+typedef struct swe_data swe_ctx;
+
+/**************************************************************
  * Windows: definitions to create the DLL (MAKE_DLL) or to use it (USE_DLL).
  * On other systems CALL_CONV and EXP32 are empty.
  ************************************************************/
@@ -960,6 +971,124 @@ ext_def( char *) swe_cs2timestr(CSEC t, int sep, AS_BOOL suppressZero, char *a);
 ext_def( char *) swe_cs2lonlatstr(CSEC t, char pchar, char mchar, char *s);
 
 ext_def( char *) swe_cs2degstr(CSEC t, char *a);
+
+/**************************************************************
+ * Context API (since 3.01.00), see swe_ctx above. swe_ctx_X(ctx, ...) does
+ * the same as swe_X(...), with the context ctx instead of the default
+ * state of the calling thread. Only functions that use the state have a
+ * context version; all others (swe_julday(), swe_degnorm(),
+ * swe_house_name() etc.) are called as before.
+ ************************************************************/
+
+/* a new context; NULL if there is not enough memory */
+ext_def(swe_ctx *) swe_ctx_new(void);
+
+/* end of a context: closes its files as swe_close() and frees it */
+ext_def(void) swe_ctx_free(swe_ctx *ctx);
+
+/* heliacal events */
+ext_def(int32) swe_ctx_heliacal_ut(swe_ctx *ctx, double tjdstart_ut, double *geopos, double *datm, double *dobs, char *ObjectName, int32 TypeEvent, int32 iflag, double *dret, char *serr);
+ext_def(int32) swe_ctx_heliacal_pheno_ut(swe_ctx *ctx, double tjd_ut, double *geopos, double *datm, double *dobs, char *ObjectName, int32 TypeEvent, int32 helflag, double *darr, char *serr);
+ext_def(int32) swe_ctx_vis_limit_mag(swe_ctx *ctx, double tjdut, double *geopos, double *datm, double *dobs, char *ObjectName, int32 helflag, double *dret, char *serr);
+ext_def(int32) swe_ctx_heliacal_angle(swe_ctx *ctx, double tjdut, double *dgeo, double *datm, double *dobs, int32 helflag, double mag, double azi_obj, double azi_sun, double azi_moon, double alt_moon, double *dret, char *serr);
+ext_def(int32) swe_ctx_topo_arcus_visionis(swe_ctx *ctx, double tjdut, double *dgeo, double *datm, double *dobs, int32 helflag, double mag, double azi_obj, double alt_obj, double azi_sun, double azi_moon, double alt_moon, double *dret, char *serr);
+
+/* models of precession, nutation etc., see swe_set_astro_models() */
+ext_def(void) swe_ctx_set_astro_models(swe_ctx *ctx, char *samod, int32 iflag);
+ext_def(void) swe_ctx_get_astro_models(swe_ctx *ctx, char *samod, char *sdet, int32 iflag);
+
+/* planets, moon, nodes etc. */
+ext_def(int32) swe_ctx_get_denum(swe_ctx *ctx);
+ext_def(int32) swe_ctx_calc(swe_ctx *ctx, double tjd, int ipl, int32 iflag, double *xx, char *serr);
+ext_def(int32) swe_ctx_calc_ut(swe_ctx *ctx, double tjd_ut, int32 ipl, int32 iflag, double *xx, char *serr);
+ext_def(int32) swe_ctx_calc_pctr(swe_ctx *ctx, double tjd, int32 ipl, int32 iplctr, int32 iflag, double *xxret, char *serr);
+
+/* crossings */
+ext_def(double) swe_ctx_solcross(swe_ctx *ctx, double x2cross, double jd_et, int32 flag, char *serr);
+ext_def(double) swe_ctx_solcross_ut(swe_ctx *ctx, double x2cross, double jd_ut, int32 flag, char *serr);
+ext_def(double) swe_ctx_mooncross(swe_ctx *ctx, double x2cross, double jd_et, int32 flag, char *serr);
+ext_def(double) swe_ctx_mooncross_ut(swe_ctx *ctx, double x2cross, double jd_ut, int32 flag, char *serr);
+ext_def(double) swe_ctx_mooncross_node(swe_ctx *ctx, double jd_et, int32 flag, double *xlon, double *xlat, char *serr);
+ext_def(double) swe_ctx_mooncross_node_ut(swe_ctx *ctx, double jd_ut, int32 flag, double *xlon, double *xlat, char *serr);
+ext_def(int32) swe_ctx_helio_cross(swe_ctx *ctx, int32 ipl, double x2cross, double jd_et, int32 iflag, int32 dir, double *jd_cross, char *serr);
+ext_def(int32) swe_ctx_helio_cross_ut(swe_ctx *ctx, int32 ipl, double x2cross, double jd_ut, int32 iflag, int32 dir, double *jd_cross, char *serr);
+
+/* fixed stars */
+ext_def(int32) swe_ctx_fixstar(swe_ctx *ctx, char *star, double tjd, int32 iflag, double *xx, char *serr);
+ext_def(int32) swe_ctx_fixstar_ut(swe_ctx *ctx, char *star, double tjd_ut, int32 iflag, double *xx, char *serr);
+ext_def(int32) swe_ctx_fixstar_mag(swe_ctx *ctx, char *star, double *mag, char *serr);
+ext_def(int32) swe_ctx_fixstar2(swe_ctx *ctx, char *star, double tjd, int32 iflag, double *xx, char *serr);
+ext_def(int32) swe_ctx_fixstar2_ut(swe_ctx *ctx, char *star, double tjd_ut, int32 iflag, double *xx, char *serr);
+ext_def(int32) swe_ctx_fixstar2_mag(swe_ctx *ctx, char *star, double *mag, char *serr);
+
+/* closes the files of the context and frees its memory as swe_close();
+ * the context remains usable, swe_ctx_free() frees it */
+ext_def(void) swe_ctx_close(swe_ctx *ctx);
+
+/* settings, planet name, ayanamsa, file data */
+ext_def(void) swe_ctx_set_ephe_path(swe_ctx *ctx, const char *path);
+ext_def(void) swe_ctx_set_jpl_file(swe_ctx *ctx, const char *fname);
+ext_def(char *) swe_ctx_get_planet_name(swe_ctx *ctx, int ipl, char *spname);
+ext_def(void) swe_ctx_set_topo(swe_ctx *ctx, double geolon, double geolat, double geoalt);
+ext_def(void) swe_ctx_set_sid_mode(swe_ctx *ctx, int32 sid_mode, double t0, double ayan_t0);
+ext_def(int32) swe_ctx_get_ayanamsa_ex(swe_ctx *ctx, double tjd_et, int32 iflag, double *daya, char *serr);
+ext_def(int32) swe_ctx_get_ayanamsa_ex_ut(swe_ctx *ctx, double tjd_ut, int32 iflag, double *daya, char *serr);
+ext_def(double) swe_ctx_get_ayanamsa(swe_ctx *ctx, double tjd_et);
+ext_def(double) swe_ctx_get_ayanamsa_ut(swe_ctx *ctx, double tjd_ut);
+ext_def(const char *) swe_ctx_get_current_file_data(swe_ctx *ctx, int ifno, double *tfstart, double *tfend, int *denum);
+
+/* UTC */
+ext_def(int32) swe_ctx_utc_to_jd(swe_ctx *ctx, int32 iyear, int32 imonth, int32 iday, int32 ihour, int32 imin, double dsec, int32 gregflag, double *dret, char *serr);
+ext_def(void) swe_ctx_jdet_to_utc(swe_ctx *ctx, double tjd_et, int32 gregflag, int32 *iyear, int32 *imonth, int32 *iday, int32 *ihour, int32 *imin, double *dsec);
+ext_def(void) swe_ctx_jdut1_to_utc(swe_ctx *ctx, double tjd_ut, int32 gregflag, int32 *iyear, int32 *imonth, int32 *iday, int32 *ihour, int32 *imin, double *dsec);
+
+/* houses */
+ext_def(int) swe_ctx_houses(swe_ctx *ctx, double tjd_ut, double geolat, double geolon, int hsys, double *cusps, double *ascmc);
+ext_def(int) swe_ctx_houses_ex(swe_ctx *ctx, double tjd_ut, int32 iflag, double geolat, double geolon, int hsys, double *cusps, double *ascmc);
+ext_def(int) swe_ctx_houses_ex2(swe_ctx *ctx, double tjd_ut, int32 iflag, double geolat, double geolon, int hsys, double *cusps, double *ascmc, double *cusp_speed, double *ascmc_speed, char *serr);
+ext_def(int) swe_ctx_houses_armc(swe_ctx *ctx, double armc, double geolat, double eps, int hsys, double *cusps, double *ascmc);
+ext_def(int) swe_ctx_houses_armc_ex2(swe_ctx *ctx, double armc, double geolat, double eps, int hsys, double *cusps, double *ascmc, double *cusp_speed, double *ascmc_speed, char *serr);
+ext_def(double) swe_ctx_house_pos(swe_ctx *ctx, double armc, double geolat, double eps, int hsys, double *xpin, char *serr);
+
+/* Gauquelin sectors, eclipses, occultations, phenomena, lapse rate,
+ * horizon, rise and set, nodes and apsides, orbital elements */
+ext_def(int32) swe_ctx_gauquelin_sector(swe_ctx *ctx, double t_ut, int32 ipl, char *starname, int32 iflag, int32 imeth, double *geopos, double atpress, double attemp, double *dgsect, char *serr);
+ext_def(int32) swe_ctx_sol_eclipse_where(swe_ctx *ctx, double tjd, int32 ifl, double *geopos, double *attr, char *serr);
+ext_def(int32) swe_ctx_lun_occult_where(swe_ctx *ctx, double tjd, int32 ipl, char *starname, int32 ifl, double *geopos, double *attr, char *serr);
+ext_def(int32) swe_ctx_sol_eclipse_how(swe_ctx *ctx, double tjd, int32 ifl, double *geopos, double *attr, char *serr);
+ext_def(int32) swe_ctx_sol_eclipse_when_loc(swe_ctx *ctx, double tjd_start, int32 ifl, double *geopos, double *tret, double *attr, int32 backward, char *serr);
+ext_def(int32) swe_ctx_lun_occult_when_loc(swe_ctx *ctx, double tjd_start, int32 ipl, char *starname, int32 ifl, double *geopos, double *tret, double *attr, int32 backward, char *serr);
+ext_def(int32) swe_ctx_sol_eclipse_when_glob(swe_ctx *ctx, double tjd_start, int32 ifl, int32 ifltype, double *tret, int32 backward, char *serr);
+ext_def(int32) swe_ctx_lun_occult_when_glob(swe_ctx *ctx, double tjd_start, int32 ipl, char *starname, int32 ifl, int32 ifltype, double *tret, int32 backward, char *serr);
+ext_def(int32) swe_ctx_lun_eclipse_how(swe_ctx *ctx, double tjd_ut, int32 ifl, double *geopos, double *attr, char *serr);
+ext_def(int32) swe_ctx_lun_eclipse_when(swe_ctx *ctx, double tjd_start, int32 ifl, int32 ifltype, double *tret, int32 backward, char *serr);
+ext_def(int32) swe_ctx_lun_eclipse_when_loc(swe_ctx *ctx, double tjd_start, int32 ifl, double *geopos, double *tret, double *attr, int32 backward, char *serr);
+ext_def(int32) swe_ctx_pheno(swe_ctx *ctx, double tjd, int32 ipl, int32 iflag, double *attr, char *serr);
+ext_def(int32) swe_ctx_pheno_ut(swe_ctx *ctx, double tjd_ut, int32 ipl, int32 iflag, double *attr, char *serr);
+ext_def(void) swe_ctx_set_lapse_rate(swe_ctx *ctx, double lapse_rate);
+ext_def(void) swe_ctx_azalt(swe_ctx *ctx, double tjd_ut, int32 calc_flag, double *geopos, double atpress, double attemp, double *xin, double *xaz);
+ext_def(void) swe_ctx_azalt_rev(swe_ctx *ctx, double tjd_ut, int32 calc_flag, double *geopos, double *xin, double *xout);
+ext_def(int32) swe_ctx_rise_trans_true_hor(swe_ctx *ctx, double tjd_ut, int32 ipl, char *starname, int32 epheflag, int32 rsmi, double *geopos, double atpress, double attemp, double horhgt, double *tret, char *serr);
+ext_def(int32) swe_ctx_rise_trans(swe_ctx *ctx, double tjd_ut, int32 ipl, char *starname, int32 epheflag, int32 rsmi, double *geopos, double atpress, double attemp, double *tret, char *serr);
+ext_def(int32) swe_ctx_nod_aps(swe_ctx *ctx, double tjd_et, int32 ipl, int32 iflag, int32 method, double *xnasc, double *xndsc, double *xperi, double *xaphe, char *serr);
+ext_def(int32) swe_ctx_nod_aps_ut(swe_ctx *ctx, double tjd_ut, int32 ipl, int32 iflag, int32 method, double *xnasc, double *xndsc, double *xperi, double *xaphe, char *serr);
+ext_def(int32) swe_ctx_get_orbital_elements(swe_ctx *ctx, double tjd_et, int32 ipl, int32 iflag, double *dret, char *serr);
+ext_def(int32) swe_ctx_orbit_max_min_true_distance(swe_ctx *ctx, double tjd_et, int32 ipl, int32 iflag, double *dmax, double *dmin, double *dtrue, char *serr);
+
+/* Delta T, equation of time, sidereal time, nutation, tidal
+ * acceleration, degrees (nakshatras of swe_split_deg()) */
+ext_def(double) swe_ctx_deltat(swe_ctx *ctx, double tjd);
+ext_def(double) swe_ctx_deltat_ex(swe_ctx *ctx, double tjd, int32 iflag, char *serr);
+ext_def(int32) swe_ctx_time_equ(swe_ctx *ctx, double tjd, double *te, char *serr);
+ext_def(int32) swe_ctx_lmt_to_lat(swe_ctx *ctx, double tjd_lmt, double geolon, double *tjd_lat, char *serr);
+ext_def(int32) swe_ctx_lat_to_lmt(swe_ctx *ctx, double tjd_lat, double geolon, double *tjd_lmt, char *serr);
+ext_def(double) swe_ctx_sidtime0(swe_ctx *ctx, double tjd_ut, double eps, double nut);
+ext_def(double) swe_ctx_sidtime(swe_ctx *ctx, double tjd_ut);
+ext_def(void) swe_ctx_set_interpolate_nut(swe_ctx *ctx, AS_BOOL do_interpolate);
+ext_def(double) swe_ctx_get_tid_acc(swe_ctx *ctx);
+ext_def(void) swe_ctx_set_tid_acc(swe_ctx *ctx, double t_acc);
+ext_def(void) swe_ctx_set_delta_t_userdef(swe_ctx *ctx, double dt);
+ext_def(void) swe_ctx_split_deg(swe_ctx *ctx, double ddeg, int32 roundflag, int32 *ideg, int32 *imin, int32 *isec, double *dsecfr, int32 *isgn);
 
 #endif  /* #ifndef _SWEDLL_H */
 

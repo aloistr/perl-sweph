@@ -1,6 +1,6 @@
 # SwissEph Perl module
 
-version 3.00.01, for Swiss Ephemeris 3.00.01
+version 3.01.00, for Swiss Ephemeris 3.01.00
 
 The module gives access to all functions and constants of the Swiss Ephemeris
 C library that are exported in swephexp.h. Its version number is the same as
@@ -62,26 +62,26 @@ with swe_set_ephe_path().
 ### Download
 
 Clone the repository, or download the source of a release as a tarball,
-which GitHub generates from the release tag, e.g. for version 3.00.01:
+which GitHub generates from the release tag, e.g. for version 3.01.00:
 
-https://github.com/aloistr/perl-sweph/archive/refs/tags/v3.00.01.tar.gz
+https://github.com/aloistr/perl-sweph/archive/refs/tags/v3.01.00.tar.gz
 
-It unpacks into the directory perl-sweph-3.00.01. All releases:
+It unpacks into the directory perl-sweph-3.01.00. All releases:
 https://github.com/aloistr/perl-sweph/releases
 
 ### On Linux, with dynamical library libswe.so
 
 The default installation expects a dynamical library libswe.so to be installed,
-which has to be of the same release version as the Perl module (3.00.01).
+which has to be of the same release version as the Perl module (3.01.00).
 
 Download the source code of Swiss Ephemeris 3 from its Github repo
 https://github.com/aloistr/swisseph3
 
 In its main directory, run
   make libswe
-to build the shared library libswe.so.3.00.01 (its soname is libswe.so.1).
+to build the shared library libswe.so.3.01.00 (its soname is libswe.so.1).
 Copy this file to /usr/local/lib64/swe and create the symbolic link
-libswe.so -> libswe.so.3.00.01 there, which the linker needs for -lswe.
+libswe.so -> libswe.so.3.01.00 there, which the linker needs for -lswe.
 Makefile.PL searches -lswe in /usr/local/lib64/swe and /usr/local/lib64.
 
 Usually, this will also require that you create a file (as root)
