@@ -61,6 +61,8 @@ lib/SwissEph.pm has CRLF line endings (also in git); keep them. All other files 
 - Module 3.01.00 for SE 3.01.00 (header only: constants and swe_X unchanged, swe_ctx_X
   not wrapped), commit bebf24a, tag and release v3.01.00. Installed on as80, wwx, wwu;
   util.pm touched on all three and in the six vhosts of as80.
+- Old module backups (2.10.03, 3.00.01) deleted 2026-12-13 (moved to /var/tmp/claude_trash
+  on as80, wwx, wwu); going back means rebuilding from the git tags.
 - libswe.so.1: 3.01.00 on as80, wwx and wwu (wwu switched 13:16, older libs kept). 3.00.01 module files kept in aside/ (as80) and ~/aside_swisseph/ (wwx, wwu).
 - Main use of the module is in-house; very few external users (Alois 2026-12-13).
 
