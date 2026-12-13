@@ -166,7 +166,7 @@ is(round_4($ref->{dsector}), 36.1724, "swe_gauquelin_sector()->dsector");
 #------------------------------------------------------------------------
 
 $ref = SwissEph::swe_calc(2415020.5, 3, 260);
-is($ref->{retval}, 260, "swe_calc(1900, Venus)->retval");
+is($ref->{retval}, 258, "swe_calc(1900, Venus)->retval");
 if (exists($ref->{serr})) {
   print STDERR "swe_calc(1900, Venus)->serr = $ref->{serr}\n";
 }
@@ -177,7 +177,7 @@ is(round_4($ref->{xx}->[3]), 1.2435, "swe_calc(1900, Venus)->xx[3]");
 
 my $dt = SwissEph::swe_deltat(2415020.5);
 $ref = SwissEph::swe_calc_ut(2415020.5-$dt, 3, 260);
-is($ref->{retval}, 260, "swe_calc_ut(1900, Venus)->retval");
+is($ref->{retval}, 258, "swe_calc_ut(1900, Venus)->retval");
 if (exists($ref->{serr})) {
   print STDERR "swe_calc_ut(1900, Venus)->serr = $ref->{serr}\n";
 }
@@ -241,19 +241,19 @@ $ref = SwissEph::swe_helio_cross(5, 30, 2455334.0, SwissEph::SEFLG_SWIEPH, 1);
 if ($ref->{retval} < 0) {
   print STDERR "swe_helio_cross(Jupiter, 30, 2455334.0, 1)->serr = $ref->{serr}\n";
 }
-is(round_4($ref->{jx}), 2455805.7592, "swe_helio_cross(Jupiter, 30, 2455334.0, 1)");
+is(round_4($ref->{jx}), 2455805.7593, "swe_helio_cross(Jupiter, 30, 2455334.0, 1)");
 
 $ref = SwissEph::swe_helio_cross(5, 30, 2455334.0, SwissEph::SEFLG_SWIEPH, -1);
 if ($ref->{retval} < 0) {
   print STDERR "swe_helio_cross(Jupiter, 30, 2455334.0, -1)->serr = $ref->{serr}\n";
 }
-is(round_4($ref->{jx}), 2451476.1573, "swe_helio_cross(Jupiter, 30, 2455334.0, -1)");
+is(round_4($ref->{jx}), 2451476.1574, "swe_helio_cross(Jupiter, 30, 2455334.0, -1)");
 
 $ref = SwissEph::swe_helio_cross_ut(5, 30, 2455334.0, SwissEph::SEFLG_SWIEPH, 1);
 if ($ref->{retval} < 0) {
   print STDERR "swe_helio_cross_ut(Jupiter, 30, 2455334.0, 1)->serr = $ref->{serr}\n";
 }
-is(round_4($ref->{jx}), 2455805.7584, "swe_helio_cross_ut(Jupiter, 30, 2455334.0, 1)");
+is(round_4($ref->{jx}), 2455805.7585, "swe_helio_cross_ut(Jupiter, 30, 2455334.0, 1)");
 
 $ref = SwissEph::swe_helio_cross_ut(5, 30, 2455334.0, SwissEph::SEFLG_SWIEPH, -1);
 if ($ref->{retval} < 0) {
@@ -265,25 +265,25 @@ $ref = SwissEph::swe_helio_cross(9, 30, 2455334.0, SwissEph::SEFLG_SWIEPH, 1);
 if ($ref->{retval} < 0) {
   print STDERR "swe_helio_cross(Pluto, 30, 2455334.0, 1)->serr = $ref->{serr}\n";
 }
-is(round_4($ref->{jx}), 2486750.2264, "swe_helio_cross(Pluto, 30, 2455334.0, 1)");
+is(round_4($ref->{jx}), 2486750.2035, "swe_helio_cross(Pluto, 30, 2455334.0, 1)");
 
 $ref = SwissEph::swe_helio_cross(9, 30, 2455334.0, SwissEph::SEFLG_SWIEPH, -1);
 if ($ref->{retval} < 0) {
   print STDERR "swe_helio_cross(Pluto, 30, 2455334.0, -1)->serr = $ref->{serr}\n";
 }
-is(round_4($ref->{jx}), 2397486.3147, "swe_helio_cross(Pluto, 30, 2455334.0, -1)");
+is(round_4($ref->{jx}), 2397486.3406, "swe_helio_cross(Pluto, 30, 2455334.0, -1)");
 
 $ref = SwissEph::swe_helio_cross_ut(9, 30, 2455334.0, SwissEph::SEFLG_SWIEPH, 1);
 if ($ref->{retval} < 0) {
   print STDERR "swe_helio_cross_ut(Pluto, 30, 2455334.0, 1)->serr = $ref->{serr}\n";
 }
-is(round_4($ref->{jx}), 2486750.2253, "swe_helio_cross_ut(Pluto, 30, 2455334.0, 1)");
+is(round_4($ref->{jx}), 2486750.2025, "swe_helio_cross_ut(Pluto, 30, 2455334.0, 1)");
 
 $ref = SwissEph::swe_helio_cross_ut(9, 30, 2455334.0, SwissEph::SEFLG_SWIEPH, -1);
 if ($ref->{retval} < 0) {
   print STDERR "swe_helio_cross_ut(Pluto, 30, 2455334.0, -1)->serr = $ref->{serr}\n";
 }
-is(round_4($ref->{jx}), 2397486.3146, "swe_helio_cross_ut(Pluto, 30, 2455334.0, -1)");
+is(round_4($ref->{jx}), 2397486.3404, "swe_helio_cross_ut(Pluto, 30, 2455334.0, -1)");
 
 #------------------------------------------------------------------------
 # Wrapper for swe_fixstar
@@ -304,16 +304,16 @@ if (exists($ref->{serr})) {
 }
 is($ref->{starname}, "Alcyone,etTau", "swe_fixstar(1900, Alcyone)->starname");
 is(round_4($ref->{xx}->[0]), 58.6052, "swe_fixstar(1900, Alcyone)->xx[0]");
-is(round_4($ref->{xx}->[2]), 25496153.13, "swe_fixstar(1900, Alcyone)->xx[2]");
+is(round_4($ref->{xx}->[2]), 25496153.1229, "swe_fixstar(1900, Alcyone)->xx[2]");
 
 $ref = SwissEph::swe_fixstar_ut("alcyone", 2415020.5-SwissEph::swe_deltat(2415020.5), 4);
-is($ref->{retval}, 4, "swe_fixstar_ut(1900, Alcyone)->retval");
+is($ref->{retval}, 2, "swe_fixstar_ut(1900, Alcyone)->retval");
 if (exists($ref->{serr})) {
   print STDERR "swe_fixstar_ut(1900, Alcyone)->serr = $ref->{serr}\n";
 }
 is($ref->{starname}, "Alcyone,etTau", "swe_fixstar_ut(1900, Alcyone)->starname");
 is(round_4($ref->{xx}->[0]), 58.6052, "swe_fixstar_ut(1900, Alcyone)->xx[0]");
-is(round_4($ref->{xx}->[2]), 25496153.13, "swe_fixstar_ut(1900, Alcyone)->xx[2]");
+is(round_4($ref->{xx}->[2]), 25496153.1229, "swe_fixstar_ut(1900, Alcyone)->xx[2]");
 
 $ref = SwissEph::swe_fixstar2("alcyone", 2415020.5, 4);
 is($ref->{retval}, 4, "swe_fixstar2(1900, Alcyone)->retval");
@@ -322,16 +322,16 @@ if (exists($ref->{serr})) {
 }
 is($ref->{starname}, "Alcyone,etTau", "swe_fixstar2(1900, Alcyone)->starname");
 is(round_4($ref->{xx}->[0]), 58.6052, "swe_fixstar2(1900, Alcyone)->xx[0]");
-is(round_4($ref->{xx}->[2]), 25496153.13, "swe_fixstar2(1900, Alcyone)->xx[2]");
+is(round_4($ref->{xx}->[2]), 25496153.1229, "swe_fixstar2(1900, Alcyone)->xx[2]");
 
 $ref = SwissEph::swe_fixstar2_ut("alcyone", 2415020.5-SwissEph::swe_deltat(2415020.5), 4);
-is($ref->{retval}, 4, "swe_fixstar2_ut(1900, Alcyone)->retval");
+is($ref->{retval}, 2, "swe_fixstar2_ut(1900, Alcyone)->retval");
 if (exists($ref->{serr})) {
   print STDERR "swe_fixstar2_ut(1900, Alcyone)->serr = $ref->{serr}\n";
 }
 is($ref->{starname}, "Alcyone,etTau", "swe_fixstar2_ut(1900, Alcyone)->starname");
 is(round_4($ref->{xx}->[0]), 58.6052, "swe_fixstar2_ut(1900, Alcyone)->xx[0]");
-is(round_4($ref->{xx}->[2]), 25496153.13, "swe_fixstar2_ut(1900, Alcyone)->xx[2]");
+is(round_4($ref->{xx}->[2]), 25496153.1229, "swe_fixstar2_ut(1900, Alcyone)->xx[2]");
 
 $ref = SwissEph::swe_fixstar2_mag("alcyone");
 is($ref->{retval}, 0, "swe_fixstar2_mag(Alcyone)->retval");
@@ -342,7 +342,7 @@ is($ref->{starname}, "Alcyone,etTau", "swe_fixstar2_mag(Alcyone)->starname");
 is(round_4($ref->{dmag}), 2.87, "swe_fixstar2_mag(Alcyone)->dmag");
 
 $ref = SwissEph::swe_pheno(2415020.5, 3, 4);
-is($ref->{retval}, 4, "swe_pheno(1900, Venus)->retval");
+is($ref->{retval}, 0, "swe_pheno(1900, Venus)->retval");
 if (exists($ref->{serr})) {
   print STDERR "swe_pheno(1900, Venus)->serr = $ref->{serr}\n";
 }
@@ -355,7 +355,7 @@ is(round_4($ref->{hor_parallax}), 0, "swe_pheno(1900, Venus)->hor_parallax");
 is(round_4($ref->{attr}->[0]), 36.7449, "swe_pheno(1900, Venus)->attr[0]");
 
 $ref = SwissEph::swe_pheno_ut(2415020.5 - SwissEph::swe_deltat(2415020.5), 3, 4);
-is($ref->{retval}, 4, "swe_pheno_ut(1900, Venus)->retval");
+is($ref->{retval}, 2, "swe_pheno_ut(1900, Venus)->retval");
 if (exists($ref->{serr})) {
   print STDERR "swe_pheno_ut(1900, Venus)->serr = $ref->{serr}\n";
 }
@@ -426,51 +426,51 @@ is($ref->{retval}, 4, "swe_lun_eclipse_how(2008)->retval");
 if (exists($ref->{serr})) {
   print STDERR "swe_lun_eclipse_how(2008)->serr = $ref->{serr}\n";
 }
-is(round_4($ref->{mag_umbral}), 1.1059, "swe_lun_eclipse_how(2008)->mag_umbral");
-is(round_4($ref->{mag_penumbral}), 2.1450, "swe_lun_eclipse_how(2008)->mag_penumbral");
-is(round_4($ref->{attr}->[0]), 1.1059, "swe_lun_eclipse_how(2008)->attr[0]");
+is(round_4($ref->{mag_umbral}), 1.1061, "swe_lun_eclipse_how(2008)->mag_umbral");
+is(round_4($ref->{mag_penumbral}), 2.1451, "swe_lun_eclipse_how(2008)->mag_penumbral");
+is(round_4($ref->{attr}->[0]), 1.1061, "swe_lun_eclipse_how(2008)->attr[0]");
 
 $ref = SwissEph::swe_sol_eclipse_how(2454503.663212,4,[-150.270493,-67.547072,0]);
 is($ref->{retval}, 137, "swe_sol_eclipse_how(2008)->retval");
 if (exists($ref->{serr})) {
   print STDERR "swe_sol_eclipse_how(2008)->serr = $ref->{serr}\n";
 }
-is(round_4($ref->{disc_ratio}), 0.9658, "swe_sol_eclipse_how(2008)->disc_ratio");
-is(round_4($ref->{fraction_diameter}), 0.9808, "swe_sol_eclipse_how(2008)->fraction_diameter");
+is(round_4($ref->{disc_ratio}), 0.965, "swe_sol_eclipse_how(2008)->disc_ratio");
+is(round_4($ref->{fraction_diameter}), 0.981, "swe_sol_eclipse_how(2008)->fraction_diameter");
 is(round_4($ref->{fraction_disc}), 0.9327, "swe_sol_eclipse_how(2008)->fraction_disc");
-is(round_4($ref->{core_shadow_km}), 123.5327, "swe_sol_eclipse_how(2008)->core_shadow_km");
+is(round_4($ref->{core_shadow_km}), 126.3796, "swe_sol_eclipse_how(2008)->core_shadow_km");
 is(round_4($ref->{sun_azimuth}), 88.5702, "swe_sol_eclipse_how(2008)->sun_azimuth");
 is(round_4($ref->{sun_alt_true}), 16.2305, "swe_sol_eclipse_how(2008)->sun_alt_true");
-is(round_4($ref->{separation_angle}), 0.0011, "swe_sol_eclipse_how(2008)->separation_angle");
+is(round_4($ref->{separation_angle}), 0.001, "swe_sol_eclipse_how(2008)->separation_angle");
 
 $ref = SwissEph::swe_sol_eclipse_where(2454503.663212,4);
 is($ref->{retval}, 9, "swe_sol_eclipse_where(2008)->retval");
 if (exists($ref->{serr})) {
   print STDERR "swe_sol_eclipse_where(2008)->serr = $ref->{serr}\n";
 }
-is(round_4($ref->{geopos}->[0]), -150.3453, "swe_sol_eclipse_where(2008)->geopos[0]");
-is(round_4($ref->{geopos}->[1]), -67.5478, "swe_sol_eclipse_where(2008)->geopos[1]");
-is(round_4($ref->{disc_ratio}), 0.9658, "swe_sol_eclipse_where(2008)->disc_ratio");
-is(round_4($ref->{fraction_diameter}), 0.9809, "swe_sol_eclipse_where(2008)->fraction_diameter");
-is(round_4($ref->{fraction_disc}), 0.9327, "swe_sol_eclipse_where(2008)->fraction_disc");
-is(round_4($ref->{core_shadow_km}), 123.5327, "swe_sol_eclipse_where(2008)->core_shadow_km");
-is(round_4($ref->{sun_azimuth}), 88.6393, "swe_sol_eclipse_where(2008)->sun_azimuth");
-is(round_4($ref->{sun_alt_true}), 16.2591, "swe_sol_eclipse_where(2008)->sun_alt_true");
-is(round_4($ref->{separation_angle}), 0.0011, "swe_sol_eclipse_where(2008)->separation_angle");
+is(round_4($ref->{geopos}->[0]), -150.4819, "swe_sol_eclipse_where(2008)->geopos[0]");
+is(round_4($ref->{geopos}->[1]), -67.6069, "swe_sol_eclipse_where(2008)->geopos[1]");
+is(round_4($ref->{disc_ratio}), 0.965, "swe_sol_eclipse_where(2008)->disc_ratio");
+is(round_4($ref->{fraction_diameter}), 0.9829, "swe_sol_eclipse_where(2008)->fraction_diameter");
+is(round_4($ref->{fraction_disc}), 0.9328, "swe_sol_eclipse_where(2008)->fraction_disc");
+is(round_4($ref->{core_shadow_km}), 126.3796, "swe_sol_eclipse_where(2008)->core_shadow_km");
+is(round_4($ref->{sun_azimuth}), 88.7826, "swe_sol_eclipse_where(2008)->sun_azimuth");
+is(round_4($ref->{sun_alt_true}), 16.3126, "swe_sol_eclipse_where(2008)->sun_alt_true");
+is(round_4($ref->{separation_angle}), 0, "swe_sol_eclipse_where(2008)->separation_angle");
 
 $ref = SwissEph::swe_lun_occult_where(2454531.296945,SwissEph::SE_VENUS,"",4);
 is($ref->{retval}, 5, "swe_lun_occult_where(2008)->retval");
 if (exists($ref->{serr})) {
   print STDERR "swe_lun_occult_where(2008)->serr = $ref->{serr}\n";
 }
-is(round_6($ref->{geopos}->[0]), -132.429997, "swe_lun_occult_where(2008)->geopos[0]");
-is(round_6($ref->{geopos}->[1]), -3.215483, "swe_lun_occult_where(2008)->geopos[1]");
-is(round_4($ref->{disc_ratio}), 172.5259, "swe_lun_occult_where(2008)->disc_ratio");
+is(round_6($ref->{geopos}->[0]), -132.448163, "swe_lun_occult_where(2008)->geopos[0]");
+is(round_6($ref->{geopos}->[1]), -3.224229, "swe_lun_occult_where(2008)->geopos[1]");
+is(round_4($ref->{disc_ratio}), 172.3818, "swe_lun_occult_where(2008)->disc_ratio");
 is(round_4($ref->{fraction_diameter}), 1, "swe_lun_occult_where(2008)->fraction_diameter");
 is(round_4($ref->{fraction_disc}), 1, "swe_lun_occult_where(2008)->fraction_disc");
-is(round_4($ref->{core_shadow_km}), -3461.9137, "swe_lun_occult_where(2008)->core_shadow_km");
-is(round_4($ref->{body_azimuth}), 336.2908, "swe_lun_occult_where(2008)->body_azimuth");
-is(round_4($ref->{body_alt_true}), 76.8443, "swe_lun_occult_where(2008)->body_alt_true");
+is(round_4($ref->{core_shadow_km}), -3458.9888, "swe_lun_occult_where(2008)->core_shadow_km");
+is(round_4($ref->{body_azimuth}), 336.2057, "swe_lun_occult_where(2008)->body_azimuth");
+is(round_4($ref->{body_alt_true}), 76.845, "swe_lun_occult_where(2008)->body_alt_true");
 is(round_4($ref->{separation_angle}), 0.0000, "swe_lun_occult_where(2008)->separation_angle");
 
 $ref = SwissEph::swe_lun_eclipse_when(2454466.500000,4,0,0);
@@ -482,7 +482,7 @@ is(round_4($ref->{ecl_maximum}), 2454517.6431, "swe_lun_eclipse_when(2008)->ecl_
 is(round_4($ref->{ecl_partial_begin}), 2454517.5717, "swe_lun_eclipse_when(2008)->partial_begin");
 is(round_4($ref->{ecl_partial_end}), 2454517.7144, "swe_lun_eclipse_when(2008)->partial_end");
 is(round_4($ref->{ecl_total_begin}), 2454517.6258, "swe_lun_eclipse_when(2008)->ecl_total_begin");
-is(round_4($ref->{ecl_total_end}), 2454517.6603, "swe_lun_eclipse_when(2008)->ecl_total_end");
+is(round_4($ref->{ecl_total_end}), 2454517.6604, "swe_lun_eclipse_when(2008)->ecl_total_end");
 is(round_4($ref->{ecl_penumbral_begin}), 2454517.5254, "swe_lun_eclipse_when(2008)->ecl_penumbral_begin");
 is(round_4($ref->{ecl_penumbral_end}), 2454517.7609, "swe_lun_eclipse_when(2008)->ecl_penumbral_end");
 
@@ -491,14 +491,14 @@ is($ref->{retval}, 9, "swe_sol_eclipse_when_glob(2008)->retval");
 if (exists($ref->{serr})) {
   print STDERR "swe_sol_eclipse_when_glob(2008)->serr = $ref->{serr}\n";
 }
-is(round_4($ref->{ecl_maximum}), 2454503.6632, "swe_sol_eclipse_when_glob(2008)->ecl_maximum");
-is(round_4($ref->{ecl_local_noon}), 2454503.6312, "swe_sol_eclipse_when_glob(2008)->ecl_local_noon");
-is(round_4($ref->{ecl_begin}), 2454503.5686, "swe_sol_eclipse_when_glob(2008)->ecl_begin");
+is(round_4($ref->{ecl_maximum}), 2454503.6633, "swe_sol_eclipse_when_glob(2008)->ecl_maximum");
+is(round_4($ref->{ecl_local_noon}), 2454503.6311, "swe_sol_eclipse_when_glob(2008)->ecl_local_noon");
+is(round_4($ref->{ecl_begin}), 2454503.5685, "swe_sol_eclipse_when_glob(2008)->ecl_begin");
 is(round_4($ref->{ecl_end}), 2454503.7582, "swe_sol_eclipse_when_glob(2008)->ecl_end");
-is(round_4($ref->{ecl_total_begin}), 2454503.6388, "swe_sol_eclipse_when_glob(2008)->ecl_total_begin");
-is(round_4($ref->{ecl_total_end}), 2454503.6879, "swe_sol_eclipse_when_glob(2008)->ecl_total_end");
-is(round_4($ref->{ecl_central_begin}), 2454503.6417, "swe_sol_eclipse_when_glob(2008)->ecl_central_begin");
-is(round_4($ref->{ecl_central_end}), 2454503.6850, "swe_sol_eclipse_when_glob(2008)->ecl_central_end");
+is(round_4($ref->{ecl_total_begin}), 2454503.6387, "swe_sol_eclipse_when_glob(2008)->ecl_total_begin");
+is(round_4($ref->{ecl_total_end}), 2454503.6881, "swe_sol_eclipse_when_glob(2008)->ecl_total_end");
+is(round_4($ref->{ecl_central_begin}), 2454503.6416, "swe_sol_eclipse_when_glob(2008)->ecl_central_begin");
+is(round_4($ref->{ecl_central_end}), 2454503.6852, "swe_sol_eclipse_when_glob(2008)->ecl_central_end");
 
 $ref = SwissEph::swe_lun_occult_when_glob(2454466.500000,SwissEph::SE_VENUS,"",4,0,0);
 is($ref->{retval}, 5, "swe_lun_occult_when_glob(2008, Venus)->retval");
@@ -508,11 +508,11 @@ if (exists($ref->{serr})) {
 is(round_4($ref->{occ_maximum}), 2454531.2969, "swe_lun_occult_when_glob(2008 Venus)->occ_maximum");
 is(round_4($ref->{occ_local_noon}), 2454531.3051, "swe_lun_occult_when_glob(2008 Venus)->occ_local_noon");
 is(round_4($ref->{occ_begin}), 2454531.1986, "swe_lun_occult_when_glob(2008 Venus)->occ_begin");
-is(round_4($ref->{occ_end}), 2454531.3951, "swe_lun_occult_when_glob(2008 Venus)->occ_end");
+is(round_4($ref->{occ_end}), 2454531.3952, "swe_lun_occult_when_glob(2008 Venus)->occ_end");
 is(round_4($ref->{occ_total_begin}), 2454531.1989, "swe_lun_occult_when_glob(2008 Venus)->occ_total_begin");
-is(round_4($ref->{occ_total_end}), 2454531.3948, "swe_lun_occult_when_glob(2008 Venus)->occ_total_end");
+is(round_4($ref->{occ_total_end}), 2454531.3949, "swe_lun_occult_when_glob(2008 Venus)->occ_total_end");
 is(round_4($ref->{occ_central_begin}), 2454531.2206, "swe_lun_occult_when_glob(2008 Venus)->occ_central_begin");
-is(round_4($ref->{occ_central_end}), 2454531.3731, "swe_lun_occult_when_glob(2008 Venus)->occ_central_end");
+is(round_4($ref->{occ_central_end}), 2454531.3732, "swe_lun_occult_when_glob(2008 Venus)->occ_central_end");
 
 $ref = SwissEph::swe_sol_eclipse_when_loc(2454466.500000,4,0,[8.55,47.35,400]);
 is($ref->{retval}, 5008, "swe_sol_eclipse_when_loc(2008)->retval");
@@ -520,16 +520,16 @@ if (exists($ref->{serr})) {
   print STDERR "swe_sol_eclipse_when_loc(2008)->serr = $ref->{serr}\n";
 }
 is(round_4($ref->{ecl_maximum}), 2454679.8966, "swe_sol_eclipse_when_loc(2008)->ecl_maximum");
-is(round_4($ref->{t1st_contact}), 2454679.8708, "swe_sol_eclipse_when_loc(2008)->1st_contact");
+is(round_4($ref->{t1st_contact}), 2454679.8709, "swe_sol_eclipse_when_loc(2008)->1st_contact");
 is(round_4($ref->{t2nd_contact}), 0, "swe_sol_eclipse_when_loc(2008)->2nd_contact");
 is(round_4($ref->{t3rd_contact}), 0, "swe_sol_eclipse_when_loc(2008)->3rd_contact");
 is(round_4($ref->{t4th_contact}), 2454679.9230, "swe_sol_eclipse_when_loc(2008)->4th_contact");
-is(round_4($ref->{disc_ratio}), 1.0449, "swe_sol_eclipse_when_loc(2008)->disc_ratio");
+is(round_4($ref->{disc_ratio}), 1.044, "swe_sol_eclipse_when_loc(2008)->disc_ratio");
 is(round_4($ref->{fraction_diameter}), 0.1203, "swe_sol_eclipse_when_loc(2008)->fraction_diameter");
 is(round_4($ref->{fraction_disc}), 0.0497, "swe_sol_eclipse_when_loc(2008)->fraction_disc");
-is(round_4($ref->{core_shadow_km}), -120.6316, "swe_sol_eclipse_when_loc(2008)->core_shadow_km");
-is(round_4($ref->{sun_azimuth}), 309.5993, "swe_sol_eclipse_when_loc(2008)->sun_azimuth");
-is(round_4($ref->{sun_alt_true}), 51.51, "swe_sol_eclipse_when_loc(2008)->sun_alt_true");
+is(round_4($ref->{core_shadow_km}), -117.7306, "swe_sol_eclipse_when_loc(2008)->core_shadow_km");
+is(round_4($ref->{sun_azimuth}), 309.6164, "swe_sol_eclipse_when_loc(2008)->sun_azimuth");
+is(round_4($ref->{sun_alt_true}), 51.5169, "swe_sol_eclipse_when_loc(2008)->sun_alt_true");
 is(round_4($ref->{separation_angle}), 0.4739, "swe_sol_eclipse_when_loc(2008)->separation_angle");
 
 $ref = SwissEph::swe_lun_occult_when_loc(2454466.500000,SwissEph::SE_VENUS,"",4,0,[8.55,47.35,400]);
@@ -539,26 +539,26 @@ if (exists($ref->{serr})) {
 }
 is(round_4($ref->{occ_maximum}), 2454802.1986, "swe_lun_occult_when_loc(2008 Venus)->occ_maximum");
 is(round_4($ref->{t1st_contact}), 2454802.1698, "swe_lun_occult_when_loc(2008 Venus)->1st_contact");
-is(round_4($ref->{t2nd_contact}), 2454802.1705, "swe_lun_occult_when_loc(2008 Venus)->2nd_contact");
+is(round_4($ref->{t2nd_contact}), 2454802.1704, "swe_lun_occult_when_loc(2008 Venus)->2nd_contact");
 is(round_4($ref->{t3rd_contact}), 2454802.2253, "swe_lun_occult_when_loc(2008 Venus)->3rd_contact");
 is(round_4($ref->{t4th_contact}), 2454802.2259, "swe_lun_occult_when_loc(2008 Venus)->4th_contact");
-is(round_4($ref->{disc_ratio}), 106.8927, "swe_lun_occult_when_loc(2008 Venus)->disc_ratio");
+is(round_4($ref->{disc_ratio}), 106.8024, "swe_lun_occult_when_loc(2008 Venus)->disc_ratio");
 is(round_4($ref->{fraction_diameter}), 1, "swe_lun_occult_when_loc(2008 Venus)->fraction_diameter");
 is(round_4($ref->{fraction_disc}), 1, "swe_lun_occult_when_loc(2008 Venus)->fraction_disc");
-is(round_4($ref->{core_shadow_km}), -3452.9824, "swe_lun_occult_when_loc(2008 Venus)->core_shadow_km");
-is(round_4($ref->{body_azimuth}), 33.3583, "swe_lun_occult_when_loc(2008 Venus)->body_azimuth");
-is(round_4($ref->{body_alt_true}), 11.6903, "swe_lun_occult_when_loc(2008 Venus)->body_alt_true");
-is(round_4($ref->{separation_angle}), 0.0995, "swe_lun_occult_when_loc(2008 Venus)->separation_angle");
+is(round_4($ref->{core_shadow_km}), -3450.0541, "swe_lun_occult_when_loc(2008 Venus)->core_shadow_km");
+is(round_4($ref->{body_azimuth}), 33.3617, "swe_lun_occult_when_loc(2008 Venus)->body_azimuth");
+is(round_4($ref->{body_alt_true}), 11.6888, "swe_lun_occult_when_loc(2008 Venus)->body_alt_true");
+is(round_4($ref->{separation_angle}), 0.0991, "swe_lun_occult_when_loc(2008 Venus)->separation_angle");
 
 #------------------------------------------------------------------------
 # planetary nodes and apsides
 #------------------------------------------------------------------------
 
 $ref = SwissEph::swe_nod_aps(2436723.588888888, 9, 4, 0);
-is(round_4($ref->{xnasc}->[0]), 108.997, "swe_nod_aps(pluto)->node_asc");
-is(round_4($ref->{xndsc}->[0]), 290.9051, "swe_nod_aps(pluto)->node_dsc");
-is(round_4($ref->{xperi}->[0]), 223.3911, "swe_nod_aps(pluto)->perhelion");
-is(round_4($ref->{xaphe}->[0]), 44.9470, "swe_nod_aps(pluto)->aphelion");
+is(round_4($ref->{xnasc}->[0]), 108.9987, "swe_nod_aps(pluto)->node_asc");
+is(round_4($ref->{xndsc}->[0]), 290.9069, "swe_nod_aps(pluto)->node_dsc");
+is(round_4($ref->{xperi}->[0]), 223.3907, "swe_nod_aps(pluto)->perhelion");
+is(round_4($ref->{xaphe}->[0]), 44.9466, "swe_nod_aps(pluto)->aphelion");
 
 #------------------------------------------------------------------------
 # heliacal risings

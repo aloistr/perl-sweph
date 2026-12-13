@@ -877,14 +877,13 @@ OUTPUT:
   RETVAL
 
  # house_name
- # input:  $hsys
- # output: $hp = {cusps =>,    * array pointer, see swisseph docu
- #               }
+ # input:  $hsys (house system letter)
+ # output: name of the house system
 char * 
 swe_house_name(hsys)
   char* hsys
 CODE:
-  RETVAL = swe_house_name((char) *hsys);
+  RETVAL = (char *) swe_house_name((char) *hsys);
 OUTPUT:
   RETVAL
 
@@ -1618,28 +1617,32 @@ CODE:
 OUTPUT:
   RETVAL
 
- # Function calculates ayanamsa, depending on ephemeris flag
- # input:  $tjd_ut, $iflag
- # output: $hp = {retval => 
- #                daya =>,    * ayanamsa value
- #                serr =>,    * warning string, unless empty
+ # Function returns data of the ephemeris file used in the last calculation
+ # input:  $ifno       0 planet file, 3 asteroid or planetary moon file, 4 star file
+ # output: $hp = {fnam =>,    * file name, undef if there are no data
+ #                tfstart =>, * start date of file
+ #                tfend =>,   * end date of file
+ #                denum =>,   * number of JPL ephemeris the file is based on
  #               }
 HV *
 swe_get_current_file_data(ifno)
   int ifno
 PREINIT:
-  double tfstart;
-  double tfend;
-  int denum;
-  char fnam[255];
+  double tfstart = 0;
+  double tfend = 0;
+  int denum = 0;
+  const char *fnam;
   HV* hp;
 CODE:
   hp = (HV *)sv_2mortal((SV *)newHV());
-  strcpy(fnam, swe_get_current_file_data(ifno, &tfstart, &tfend, &denum)); 
+  // the C function returns NULL if there are no data for ifno;
+  // then fnam is not stored (undef in Perl) and the numbers are 0
+  fnam = swe_get_current_file_data(ifno, &tfstart, &tfend, &denum);
   (void)hv_store(hp, "tfstart", 7, newSVnv(tfstart), 0);
   (void)hv_store(hp, "tfend", 5, newSVnv(tfend), 0);
   (void)hv_store(hp, "denum", 5, newSViv(denum), 0);
-  (void)hv_store(hp, "fnam", 4, newSVpvn(fnam, strlen(fnam)), 0);
+  if (fnam != NULL)
+    (void)hv_store(hp, "fnam", 4, newSVpvn(fnam, strlen(fnam)), 0);
   RETVAL = hp;
 OUTPUT:
   RETVAL
@@ -3027,5 +3030,252 @@ CODE:
   (void)hv_store(hp, "dsecfr", 6, newSVnv(dsecfr), 0);
   (void)hv_store(hp, "isgn", 4, newSViv(isgn), 0);
   RETVAL = hp; 
+OUTPUT:
+  RETVAL
+
+#############################################################
+# functions added for Swiss Ephemeris 3.00.01 (Dec. 2026),
+# so that all exported functions of swephexp.h are available
+#############################################################
+
+ # swe_get_denum()
+ # returns the number of the JPL ephemeris (e.g. 441) on which the
+ # current ephemeris files are based
+int
+swe_get_denum()
+CODE:
+  RETVAL = swe_get_denum();
+OUTPUT:
+  RETVAL
+
+ # swe_get_astro_models($samod, $iflag)
+ # $samod: undef, or a model string as for swe_set_astro_models();
+ #         if defined, the models are set first (as in the C function).
+ #         A '+' in $samod adds the list of all available models.
+ # returns the description of the astronomical models in use
+SV *
+swe_get_astro_models(samod, iflag)
+  SV* samod
+  int iflag
+PREINIT:
+  char smod[AS_MAXCH];
+  char *sdet;
+CODE:
+  sdet = (char *) malloc(16384);
+  *sdet = '\0';
+  if (SvOK(samod)) {
+    strncpy(smod, SvPV_nolen(samod), AS_MAXCH - 1);
+    smod[AS_MAXCH - 1] = '\0';
+    swe_get_astro_models(smod, sdet, iflag);
+  } else {
+    swe_get_astro_models(NULL, sdet, iflag);
+  }
+  RETVAL = newSVpvn(sdet, strlen(sdet));
+  free(sdet);
+OUTPUT:
+  RETVAL
+
+ # swe_set_interpolate_nut($do_interpolate)
+ # 1: interpolate nutation (faster), 0: compute it for every date
+void
+swe_set_interpolate_nut(do_interpolate)
+  int do_interpolate
+CODE:
+  swe_set_interpolate_nut(do_interpolate);
+
+ # swe_heliacal_angle
+ # input:  $tjd_ut, \@dgeo, \@datm, \@dobs, $helflag, $mag,
+ #         $azi_obj, $azi_sun, $azi_moon, $alt_moon
+ # output: $hp = {retval =>,
+ #                serr =>,    * error string, on error only
+ #                dret =>,    * pointer to array of 3 values
+ #               }
+HV *
+swe_heliacal_angle(tjdut,dgeo,datm,dobs,helflag,mag,azi_obj,azi_sun,azi_moon,alt_moon)
+  double tjdut
+  SV* dgeo
+  SV* datm
+  SV* dobs
+  int helflag
+  double mag
+  double azi_obj
+  double azi_sun
+  double azi_moon
+  double alt_moon
+PREINIT:
+  int i, retval;
+  AV* _dgeo;
+  AV* _datm;
+  AV* _dobs;
+  double __dgeo[3], __datm[4], __dobs[6], dret[3];
+  char serr[255];
+  AV* avdret = newAV();
+  HV* hp;
+CODE:
+  hp = (HV *)sv_2mortal((SV *)newHV());
+  *serr = '\0';
+  dret[0] = dret[1] = dret[2] = 0;
+  _dgeo = (AV*) SvRV(dgeo);
+  for (i=0; i<3; i++) __dgeo[i] = SvNV(*av_fetch(_dgeo, i, TRUE));
+  _datm = (AV*) SvRV(datm);
+  for (i=0; i<4; i++) __datm[i] = SvNV(*av_fetch(_datm, i, TRUE));
+  _dobs = (AV*) SvRV(dobs);
+  for (i=0; i<6; i++) __dobs[i] = SvNV(*av_fetch(_dobs, i, TRUE));
+  retval = swe_heliacal_angle(tjdut,__dgeo,__datm,__dobs,helflag,mag,azi_obj,azi_sun,azi_moon,alt_moon,dret,serr);
+  (void)hv_store(hp, "retval", 6, newSViv(retval), 0);
+  if (*serr != '\0') {
+    (void)hv_store(hp, "serr", 4, newSVpvn(serr, strlen(serr)), 0);
+  }
+  for (i=0;i<3;i++) av_push(avdret,(newSVnv(dret[i])));
+  (void)hv_store(hp, "dret", 4, newRV_noinc((SV*) avdret), 0);
+  RETVAL = hp;
+OUTPUT:
+  RETVAL
+
+ # swe_topo_arcus_visionis
+ # input:  $tjd_ut, \@dgeo, \@datm, \@dobs, $helflag, $mag,
+ #         $azi_obj, $alt_obj, $azi_sun, $azi_moon, $alt_moon
+ # output: $hp = {retval =>,
+ #                serr =>,    * error string, on error only
+ #                dret =>,    * topocentric arcus visionis
+ #               }
+HV *
+swe_topo_arcus_visionis(tjdut,dgeo,datm,dobs,helflag,mag,azi_obj,alt_obj,azi_sun,azi_moon,alt_moon)
+  double tjdut
+  SV* dgeo
+  SV* datm
+  SV* dobs
+  int helflag
+  double mag
+  double azi_obj
+  double alt_obj
+  double azi_sun
+  double azi_moon
+  double alt_moon
+PREINIT:
+  int i, retval;
+  AV* _dgeo;
+  AV* _datm;
+  AV* _dobs;
+  double __dgeo[3], __datm[4], __dobs[6], dret;
+  char serr[255];
+  HV* hp;
+CODE:
+  hp = (HV *)sv_2mortal((SV *)newHV());
+  *serr = '\0';
+  dret = 0;
+  _dgeo = (AV*) SvRV(dgeo);
+  for (i=0; i<3; i++) __dgeo[i] = SvNV(*av_fetch(_dgeo, i, TRUE));
+  _datm = (AV*) SvRV(datm);
+  for (i=0; i<4; i++) __datm[i] = SvNV(*av_fetch(_datm, i, TRUE));
+  _dobs = (AV*) SvRV(dobs);
+  for (i=0; i<6; i++) __dobs[i] = SvNV(*av_fetch(_dobs, i, TRUE));
+  retval = swe_topo_arcus_visionis(tjdut,__dgeo,__datm,__dobs,helflag,mag,azi_obj,alt_obj,azi_sun,azi_moon,alt_moon,&dret,serr);
+  (void)hv_store(hp, "retval", 6, newSViv(retval), 0);
+  if (*serr != '\0') {
+    (void)hv_store(hp, "serr", 4, newSVpvn(serr, strlen(serr)), 0);
+  }
+  (void)hv_store(hp, "dret", 4, newSVnv(dret), 0);
+  RETVAL = hp;
+OUTPUT:
+  RETVAL
+
+ # swe_date_conversion
+ # input:  $year, $month, $day, $hour, $calendar ('g' or 'j')
+ # output: $hp = {retval =>,  * OK (0) if the date is legal, else ERR (-1)
+ #                tjd =>,     * Julian day number
+ #               }
+HV *
+swe_date_conversion(y, m, d, utime, c)
+  int y
+  int m
+  int d
+  double utime
+  char* c
+PREINIT:
+  int retval;
+  double tjd = 0;
+  HV* hp;
+CODE:
+  hp = (HV *)sv_2mortal((SV *)newHV());
+  retval = swe_date_conversion(y, m, d, utime, *c, &tjd);
+  (void)hv_store(hp, "retval", 6, newSViv(retval), 0);
+  (void)hv_store(hp, "tjd", 3, newSVnv(tjd), 0);
+  RETVAL = hp;
+OUTPUT:
+  RETVAL
+
+ # functions with centiseconds (1/100 arcsec, 32-bit integers)
+int
+swe_csnorm(p)
+  int p
+CODE:
+  RETVAL = swe_csnorm(p);
+OUTPUT:
+  RETVAL
+
+int
+swe_difcsn(p1, p2)
+  int p1
+  int p2
+CODE:
+  RETVAL = swe_difcsn(p1, p2);
+OUTPUT:
+  RETVAL
+
+int
+swe_difcs2n(p1, p2)
+  int p1
+  int p2
+CODE:
+  RETVAL = swe_difcs2n(p1, p2);
+OUTPUT:
+  RETVAL
+
+int
+swe_csroundsec(x)
+  int x
+CODE:
+  RETVAL = swe_csroundsec(x);
+OUTPUT:
+  RETVAL
+
+ # swe_cs2timestr($t, $sep, $suppress_zero), e.g. swe_cs2timestr(4500000, ':', 0)
+SV *
+swe_cs2timestr(t, sep, suppress_zero)
+  int t
+  char* sep
+  int suppress_zero
+PREINIT:
+  char s[AS_MAXCH];
+CODE:
+  swe_cs2timestr(t, (int) *sep, suppress_zero, s);
+  RETVAL = newSVpvn(s, strlen(s));
+OUTPUT:
+  RETVAL
+
+ # swe_cs2lonlatstr($t, $pchar, $mchar), e.g. swe_cs2lonlatstr($t, 'E', 'W')
+SV *
+swe_cs2lonlatstr(t, pchar, mchar)
+  int t
+  char* pchar
+  char* mchar
+PREINIT:
+  char s[AS_MAXCH];
+CODE:
+  swe_cs2lonlatstr(t, *pchar, *mchar, s);
+  RETVAL = newSVpvn(s, strlen(s));
+OUTPUT:
+  RETVAL
+
+ # swe_cs2degstr($t)
+SV *
+swe_cs2degstr(t)
+  int t
+PREINIT:
+  char s[AS_MAXCH];
+CODE:
+  swe_cs2degstr(t, s);
+  RETVAL = newSVpvn(s, strlen(s));
 OUTPUT:
   RETVAL

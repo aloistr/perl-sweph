@@ -69,3 +69,27 @@ Updated on 18 Aug 2020, Swiss Ephemeris 2.09.02:
 Updated on 10 Dec 2020, Swiss Ephemeris 2.10:
 - see documentation swephprg.pdf
 
+
+Updated on 13 Dec 2026, Swiss Ephemeris 3.00.01, module version 3.00.01:
+- swephexp.h and sweodef.h from Swiss Ephemeris 3.00.01. The module needs
+  libswe 3.00.01; see the release notes in swephprg3 (chapter 29.3, 29.4):
+  DE441, Moshier ephemeris removed (SEFLG_MOSEPH == SEFLG_SWIEPH),
+  new precession and Delta T defaults, eclipse and other changes.
+- all constants of swephexp.h are defined and exported (332 names);
+  they are generated from swephexp.h and checked against the C values.
+- fixed constants: SE_SIDM_ARYABHATA_MSUN was 40 instead of 24;
+  SE_SIDM_TRUE_SHEORAN, SE_SIDM_GALCENT_COCHRANE, SE_SIDM_GALEQU_FIORENZA
+  and SE_SIDM_GALCENT_RGILBRAND were exported but not defined (the old
+  names SE_SIDM_BABYL_SHEORAN etc. remain as aliases); SE_AUNIT_TO_KM.
+- new functions: swe_get_denum, swe_get_astro_models, swe_heliacal_angle,
+  swe_topo_arcus_visionis, swe_set_interpolate_nut, swe_date_conversion,
+  swe_csnorm, swe_difcsn, swe_difcs2n, swe_csroundsec, swe_cs2timestr,
+  swe_cs2lonlatstr, swe_cs2degstr. Now exported: swe_set_astro_models,
+  swe_set_lapse_rate, swe_d2l. All exported functions of swephexp.h are
+  available (swe_set_timeout is commented out in swephexp.h).
+- bug fix: swe_get_current_file_data() crashed (segmentation fault) when
+  there were no file data; it now returns fnam undef.
+- documentation: the functions above; swe_set_sid_mode() was documented as
+  swe_set_ayanamsa(), swe_pheno_ut() as swe_pheno().
+- tests: expected values updated to Swiss Ephemeris 3.00.01; new test
+  file t/se3.t.

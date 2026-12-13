@@ -32,16 +32,16 @@ if (exists($ref->{serr})) {
 }
 is($ref->{starname}, "Alcyone,etTau", "swe_fixstar(1900, Alcyone)->starname");
 is(round_4($ref->{xx}->[0]), 58.6052, "swe_fixstar(1900, Alcyone)->xx[0]");
-is(round_4($ref->{xx}->[2]), 25496153.13, "swe_fixstar(1900, Alcyone)->xx[2]");
+is(round_4($ref->{xx}->[2]), 25496153.1229, "swe_fixstar(1900, Alcyone)->xx[2]");
 
 $ref = SwissEph::swe_fixstar_ut("alcyone", 2415020.5-SwissEph::swe_deltat(2415020.5), 4);
-is($ref->{retval}, 4, "swe_fixstar_ut(1900, Alcyone)->retval");
+is($ref->{retval}, 2, "swe_fixstar_ut(1900, Alcyone)->retval");
 if (exists($ref->{serr})) {
   print STDERR "swe_fixstar_ut(1900, Alcyone)->serr = $ref->{serr}\n";
 }
 is($ref->{starname}, "Alcyone,etTau", "swe_fixstar_ut(1900, Alcyone)->starname");
 is(round_4($ref->{xx}->[0]), 58.6052, "swe_fixstar_ut(1900, Alcyone)->xx[0]");
-is(round_4($ref->{xx}->[2]), 25496153.13, "swe_fixstar_ut(1900, Alcyone)->xx[2]");
+is(round_4($ref->{xx}->[2]), 25496153.1229, "swe_fixstar_ut(1900, Alcyone)->xx[2]");
 
 $ref = SwissEph::swe_fixstar2("alcyone", 2415020.5, 4);
 is($ref->{retval}, 4, "swe_fixstar2(1900, Alcyone)->retval");
@@ -50,16 +50,16 @@ if (exists($ref->{serr})) {
 }
 is($ref->{starname}, "Alcyone,etTau", "swe_fixstar2(1900, Alcyone)->starname");
 is(round_4($ref->{xx}->[0]), 58.6052, "swe_fixstar2(1900, Alcyone)->xx[0]");
-is(round_4($ref->{xx}->[2]), 25496153.13, "swe_fixstar2(1900, Alcyone)->xx[2]");
+is(round_4($ref->{xx}->[2]), 25496153.1229, "swe_fixstar2(1900, Alcyone)->xx[2]");
 
 $ref = SwissEph::swe_fixstar2_ut("alcyone", 2415020.5-SwissEph::swe_deltat(2415020.5), 4);
-is($ref->{retval}, 4, "swe_fixstar2_ut(1900, Alcyone)->retval");
+is($ref->{retval}, 2, "swe_fixstar2_ut(1900, Alcyone)->retval");
 if (exists($ref->{serr})) {
   print STDERR "swe_fixstar2_ut(1900, Alcyone)->serr = $ref->{serr}\n";
 }
 is($ref->{starname}, "Alcyone,etTau", "swe_fixstar2_ut(1900, Alcyone)->starname");
 is(round_4($ref->{xx}->[0]), 58.6052, "swe_fixstar2_ut(1900, Alcyone)->xx[0]");
-is(round_4($ref->{xx}->[2]), 25496153.13, "swe_fixstar2_ut(1900, Alcyone)->xx[2]");
+is(round_4($ref->{xx}->[2]), 25496153.1229, "swe_fixstar2_ut(1900, Alcyone)->xx[2]");
 
 $ref = SwissEph::swe_fixstar2_mag("alcyone");
 is($ref->{retval}, 0, "swe_fixstar2_mag(Alcyone)->retval");
@@ -70,7 +70,7 @@ is($ref->{starname}, "Alcyone,etTau", "swe_fixstar2_mag(Alcyone)->starname");
 is(round_4($ref->{dmag}), 2.87, "swe_fixstar2_mag(Alcyone)->dmag");
 
 $ref = SwissEph::swe_pheno(2415020.5, 3, 4);
-is($ref->{retval}, 4, "swe_pheno(1900, Venus)->retval");
+is($ref->{retval}, 0, "swe_pheno(1900, Venus)->retval");
 if (exists($ref->{serr})) {
   print STDERR "swe_pheno(1900, Venus)->serr = $ref->{serr}\n";
 }
@@ -83,7 +83,7 @@ is(round_4($ref->{hor_parallax}), 0, "swe_pheno(1900, Venus)->hor_parallax");
 is(round_4($ref->{attr}->[0]), 36.7449, "swe_pheno(1900, Venus)->attr[0]");
 
 $ref = SwissEph::swe_pheno_ut(2415020.5 - SwissEph::swe_deltat(2415020.5), 3, 4);
-is($ref->{retval}, 4, "swe_pheno_ut(1900, Venus)->retval");
+is($ref->{retval}, 2, "swe_pheno_ut(1900, Venus)->retval");
 if (exists($ref->{serr})) {
   print STDERR "swe_pheno_ut(1900, Venus)->serr = $ref->{serr}\n";
 }

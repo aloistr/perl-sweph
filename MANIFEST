@@ -5,7 +5,9 @@ sweodef.h
 swephexp.h
 README.md
 LICENSE
+Changes
 SwissEph.xs
 t/SwissEph.t
+t/fixstar.t
+t/se3.t
 lib/SwissEph.pm
-blib/arch/auto/SwissEph/SwissEph.so

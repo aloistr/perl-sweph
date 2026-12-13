@@ -2,12 +2,12 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title></title>
+<title>SwissEph - The Swiss Ephemeris Perl Module</title>
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 <link rev="made" href="mailto:root@localhost" />
 </head>
 
-<body style="background-color: white">
+<body>
 
 
 
@@ -29,6 +29,13 @@
         </ul>
       </li>
       <li><a href="#lpath-swe_get_library_path">$lpath = swe_get_library_path();</a></li>
+      <li><a href="#denum-swe_get_denum">$denum = swe_get_denum();</a></li>
+      <li><a href="#ref-swe_get_current_file_data-ifno">$ref = swe_get_current_file_data($ifno);</a>
+        <ul>
+          <li><a href="#Input:-ifno-0-planet-file-sepl-.se3-or-JPL-file-3-asteroid-or-planetary-moon-file-4-star-file-1-and-2-are-unused-in-SE3">Input: $ifno 0 planet file (sepl*.se3) or JPL file, 3 asteroid or planetary moon file, 4 star file (1 and 2 are unused in SE3)</a></li>
+          <li><a href="#Output:-ref-hash-reference-which-contains1">Output: $ref hash reference, which contains:</a></li>
+        </ul>
+      </li>
     </ul>
   </li>
   <li><a href="#Opening-and-Closing-the-Ephemeris">Opening and Closing the Ephemeris</a>
@@ -45,30 +52,36 @@
   <li><a href="#Julian-Day-Number-and-Calendar-Conversions">Julian Day Number and Calendar Conversions</a>
     <ul>
       <li><a href="#tjd-swe_julday-year-month-day-hour-calflag">$tjd = swe_julday($year, $month, $day, $hour, $calflag);</a></li>
+      <li><a href="#ref-swe_date_conversion-year-month-day-hour-calendar">$ref = swe_date_conversion($year, $month, $day, $hour, $calendar);</a>
+        <ul>
+          <li><a href="#Input">Input:</a></li>
+          <li><a href="#Output:-ref-hash-reference-which-contains2">Output: $ref hash reference, which contains:</a></li>
+        </ul>
+      </li>
       <li><a href="#ref-swe_revjul-tjd-calflag">$ref = swe_revjul($tjd, $calflag);</a>
         <ul>
-          <li><a href="#Output:-ref-hash-reference-which-contains1">Output: $ref hash reference, which contains:</a></li>
+          <li><a href="#Output:-ref-hash-reference-which-contains3">Output: $ref hash reference, which contains:</a></li>
         </ul>
       </li>
       <li><a href="#ref-swe_utc_time_zone-year-month-day-hour-min-sec-dtimezone">$ref = swe_utc_time_zone($year, $month, $day, $hour, $min, $sec, $dtimezone);</a>
         <ul>
           <li><a href="#input">input</a></li>
-          <li><a href="#Output:-ref-hash-reference-which-contains2">Output: $ref hash reference, which contains:</a></li>
+          <li><a href="#Output:-ref-hash-reference-which-contains4">Output: $ref hash reference, which contains:</a></li>
         </ul>
       </li>
       <li><a href="#ref-swe_utc_to_jd-iyar-imon-iday-ihou-imin-dsec-calflag">$ref = swe_utc_to_jd($iyar, $imon, $iday, $ihou, $imin, $dsec, $calflag);</a>
         <ul>
-          <li><a href="#Output:-ref-hash-reference-which-contains3">Output: $ref hash reference, which contains:</a></li>
+          <li><a href="#Output:-ref-hash-reference-which-contains5">Output: $ref hash reference, which contains:</a></li>
         </ul>
       </li>
       <li><a href="#ref-swe_jdet_to_utc-tjd-calflag">$ref = swe_jdet_to_utc($tjd, $calflag);</a>
         <ul>
-          <li><a href="#Output:-ref-hash-reference-which-contains4">Output: $ref hash reference, which contains:</a></li>
+          <li><a href="#Output:-ref-hash-reference-which-contains6">Output: $ref hash reference, which contains:</a></li>
         </ul>
       </li>
       <li><a href="#ref-swe_jdut1_to_utc-tjd-calflag">$ref = swe_jdut1_to_utc($tjd, $calflag);</a>
         <ul>
-          <li><a href="#Output:-ref-hash-reference-which-contains5">Output: $ref hash reference, which contains:</a></li>
+          <li><a href="#Output:-ref-hash-reference-which-contains7">Output: $ref hash reference, which contains:</a></li>
         </ul>
       </li>
       <li><a href="#dow-swe_day_of_week-tjd">$dow = swe_day_of_week($tjd);</a></li>
@@ -84,7 +97,7 @@
       </li>
       <li><a href="#ref-swe_deltat_ex-tjd_ut-ephe_flag">$ref = swe_deltat_ex($tjd_ut, $ephe_flag);</a>
         <ul>
-          <li><a href="#Input">Input:</a></li>
+          <li><a href="#Input1">Input:</a></li>
           <li><a href="#Output">Output:</a></li>
         </ul>
       </li>
@@ -98,7 +111,7 @@
       <li><a href="#tsid-swe_sidtime-tjd_ut">$tsid = swe_sidtime($tjd_ut);</a></li>
       <li><a href="#tsid-swe_sidtime0-tjd_ut-eps-nut">$tsid = swe_sidtime0($tjd_ut, $eps, $nut);</a>
         <ul>
-          <li><a href="#Input1">Input:</a></li>
+          <li><a href="#Input2">Input:</a></li>
         </ul>
       </li>
     </ul>
@@ -108,20 +121,20 @@
       <li><a href="#ref-swe_time_equ-tjd_ut">$ref = swe_time_equ($tjd_ut);</a>
         <ul>
           <li><a href="#Input:-tjd_ut-Julian-day-number-Universal-Time1">Input: $tjd_ut Julian day number, Universal Time</a></li>
-          <li><a href="#Output:-ref-hash-reference-which-contains6">Output: $ref hash reference, which contains:</a></li>
+          <li><a href="#Output:-ref-hash-reference-which-contains8">Output: $ref hash reference, which contains:</a></li>
         </ul>
       </li>
       <li><a href="#Conversions-between-LMT-and-LAT-Local-Mean-Apparent-Time">Conversions between LMT and LAT (Local Mean/Apparent Time)</a></li>
       <li><a href="#ref-swe_lmt_to_lat-tjd_lmt-geolon">$ref = swe_lmt_to_lat($tjd_lmt, $geolon);</a>
         <ul>
-          <li><a href="#Input2">Input:</a></li>
-          <li><a href="#Output:-ref-hash-reference-which-contains7">Output: $ref hash reference, which contains:</a></li>
+          <li><a href="#Input3">Input:</a></li>
+          <li><a href="#Output:-ref-hash-reference-which-contains9">Output: $ref hash reference, which contains:</a></li>
         </ul>
       </li>
       <li><a href="#ref-swe_lat_to_lmt-tjd_lat-geolon">$ref = swe_lat_to_lmt($tjd_lat, $geolon);</a>
         <ul>
-          <li><a href="#Input3">Input:</a></li>
-          <li><a href="#Output:-ref-hash-reference-which-contains8">Output: $ref hash reference, which contains:</a></li>
+          <li><a href="#Input4">Input:</a></li>
+          <li><a href="#Output:-ref-hash-reference-which-contains10">Output: $ref hash reference, which contains:</a></li>
         </ul>
       </li>
     </ul>
@@ -130,31 +143,83 @@
     <ul>
       <li><a href="#ref-swe_calc-tjd_et-ipl-iflag">$ref = swe_calc($tjd_et, $ipl, $iflag);</a>
         <ul>
-          <li><a href="#Input4">Input:</a></li>
-          <li><a href="#Output:-ref-hash-reference-which-contains9">Output: $ref hash reference, which contains:</a></li>
+          <li><a href="#Input5">Input:</a></li>
+          <li><a href="#Output:-ref-hash-reference-which-contains11">Output: $ref hash reference, which contains:</a></li>
         </ul>
       </li>
       <li><a href="#ref-swe_calc_ut-tjd_ut-ipl-iflag">$ref = swe_calc_ut($tjd_ut, $ipl, $iflag);</a>
         <ul>
-          <li><a href="#Input5">Input:</a></li>
-          <li><a href="#Output:-ref-hash-reference-which-contains10">Output: $ref hash reference, which contains:</a></li>
+          <li><a href="#Input6">Input:</a></li>
+          <li><a href="#Output:-ref-hash-reference-which-contains12">Output: $ref hash reference, which contains:</a></li>
         </ul>
       </li>
       <li><a href="#ref-swe_calc_pctr-tjd_et-ipl-iplctr-iflag">$ref = swe_calc_pctr($tjd_et, $ipl, $iplctr, $iflag);</a>
         <ul>
-          <li><a href="#Input6">Input:</a></li>
-          <li><a href="#Output:-ref-hash-reference-which-contains11">Output: $ref hash reference, which contains:</a></li>
+          <li><a href="#Input7">Input:</a></li>
+          <li><a href="#Output:-ref-hash-reference-which-contains13">Output: $ref hash reference, which contains:</a></li>
         </ul>
       </li>
       <li><a href="#Planet-numbers-ipl-for-swe_calc-function-family">Planet numbers ($ipl) for swe_calc() function family</a></li>
       <li><a href="#Calculation-flags-iflag-for-swe_calc">Calculation flags ($iflag) for swe_calc( )</a></li>
       <li><a href="#swe_set_topo-geolon-geolat-geoalt">swe_set_topo($geolon, $geolat, $geoalt);</a></li>
-      <li><a href="#swe_set_ayanamsa-isidmode-t0-ayan_t0">swe_set_ayanamsa($isidmode, t0, ayan_t0);</a></li>
+      <li><a href="#swe_set_sid_mode-isidmode-t0-ayan_t0">swe_set_sid_mode($isidmode, $t0, $ayan_t0);</a></li>
       <li><a href="#daya-swe_get_ayanamsa-tjd_et">$daya = swe_get_ayanamsa($tjd_et);</a></li>
       <li><a href="#daya-swe_get_ayanamsa_ut-tjd_ut">$daya = swe_get_ayanamsa_ut($tjd_ut);</a></li>
       <li><a href="#ref-swe_get_ayanamsa_ex-tjd_et-epheflag">$ref = swe_get_ayanamsa_ex($tjd_et, epheflag);</a></li>
       <li><a href="#ref-swe_get_ayanamsa_ex_ut-tjd_ut-epheflag">$ref = swe_get_ayanamsa_ex_ut($tjd_ut, epheflag);</a></li>
       <li><a href="#ayanam-swe_get_ayanamsa_name-isidmode">$ayanam = swe_get_ayanamsa_name($isidmode);</a></li>
+    </ul>
+  </li>
+  <li><a href="#Crossings-of-Sun-Moon-helipcentric-planets">Crossings of Sun, Moon, helipcentric planets</a>
+    <ul>
+      <li><a href="#ref-swe_solcross-x2cross-jd_et-iflag">$ref = swe_solcross($x2cross, $jd_et, $iflag)</a>
+        <ul>
+          <li><a href="#Input8">Input:</a></li>
+          <li><a href="#Output:-ref-hash-reference-which-contains14">Output: $ref hash reference, which contains:</a></li>
+        </ul>
+      </li>
+      <li><a href="#ref-swe_solcross_ut-x2cross-jd_ut-iflag">$ref = swe_solcross_ut($x2cross, $jd_ut, $iflag)</a>
+        <ul>
+          <li><a href="#Input9">Input:</a></li>
+          <li><a href="#Output:-ref-hash-reference-which-contains15">Output: $ref hash reference, which contains:</a></li>
+        </ul>
+      </li>
+      <li><a href="#ref-swe_mooncross-x2cross-jd_et-iflag">$ref = swe_mooncross($x2cross, $jd_et, $iflag)</a>
+        <ul>
+          <li><a href="#Input10">Input:</a></li>
+          <li><a href="#Output:-ref-hash-reference-which-contains16">Output: $ref hash reference, which contains:</a></li>
+        </ul>
+      </li>
+      <li><a href="#ref-swe_mooncross_ut-x2cross-jd_ut-iflag">$ref = swe_mooncross_ut($x2cross, $jd_ut, $iflag)</a>
+        <ul>
+          <li><a href="#Input11">Input:</a></li>
+          <li><a href="#Output:-ref-hash-reference-which-contains17">Output: $ref hash reference, which contains:</a></li>
+        </ul>
+      </li>
+      <li><a href="#ref-swe_mooncross_node-jd_et-iflag">$ref = swe_mooncross_node($jd_et, $iflag)</a>
+        <ul>
+          <li><a href="#Input12">Input:</a></li>
+          <li><a href="#Output:-ref-hash-reference-which-contains18">Output: $ref hash reference, which contains:</a></li>
+        </ul>
+      </li>
+      <li><a href="#ref-swe_mooncross_node_ut-jd_et-iflag">$ref = swe_mooncross_node_ut($jd_et, $iflag)</a>
+        <ul>
+          <li><a href="#Input13">Input:</a></li>
+          <li><a href="#Output:-ref-hash-reference-which-contains19">Output: $ref hash reference, which contains:</a></li>
+        </ul>
+      </li>
+      <li><a href="#ref-swe_helio_cross-ipl-x2cross-jd_et-iflag-dir">$ref = swe_helio_cross($ipl, $x2cross, $jd_et, $iflag, $dir)</a>
+        <ul>
+          <li><a href="#Input14">Input:</a></li>
+          <li><a href="#Output:-ref-hash-reference-which-contains20">Output: $ref hash reference, which contains:</a></li>
+        </ul>
+      </li>
+      <li><a href="#ref-swe_helio_cross_ut-ipl-x2cross-jd_ut-iflag-dir">$ref = swe_helio_cross_ut($ipl, $x2cross, $jd_ut, $iflag, $dir)</a>
+        <ul>
+          <li><a href="#Input15">Input:</a></li>
+          <li><a href="#Output:-ref-hash-reference-which-contains21">Output: $ref hash reference, which contains:</a></li>
+        </ul>
+      </li>
     </ul>
   </li>
   <li><a href="#Positions-of-Fixed-Stars">Positions of Fixed Stars</a>
@@ -169,7 +234,7 @@
     <ul>
       <li><a href="#name-swe_get_planet_name-ipl">$name = swe_get_planet_name($ipl);</a></li>
       <li><a href="#ref-swe_pheno-tjd_et-ipl-iflag">$ref = swe_pheno($tjd_et, $ipl, $iflag);</a></li>
-      <li><a href="#ref-swe_pheno-tjd_et-ipl-iflag1">$ref = swe_pheno($tjd_et, $ipl, $iflag);</a></li>
+      <li><a href="#ref-swe_pheno_ut-tjd_ut-ipl-iflag">$ref = swe_pheno_ut($tjd_ut, $ipl, $iflag);</a></li>
       <li><a href="#ref-swe_fixstar_mag-star-head2-ref-swe_fixstar2_mag-star">$ref = swe_fixstar_mag($star); =head2 $ref = swe_fixstar2_mag($star);</a></li>
     </ul>
   </li>
@@ -222,17 +287,61 @@
   </li>
   <li><a href="#Refraction">Refraction</a>
     <ul>
-      <li><a href="#outalt-swe_refrac-inalt-atpress-attemp-calcflag">$outalt = swe_refrac($inalt, $atpress, $attemp, $calcflag);</a></li>
-      <li><a href="#ref-swe_refrac_extended-inalt-geoalt-atpress-attemp-lapserate-calcflag">$ref = swe_refrac_extended($inalt, $geoalt, $atpress, $attemp, $lapserate, $calcflag);</a></li>
+      <li><a href="#outalt-swe_refrac-inalt-atpress-attemp-calcflag">$outalt = swe_refrac($inalt, $atpress, $attemp, $calcflag);</a>
+        <ul>
+          <li><a href="#Input16">Input:</a></li>
+          <li><a href="#Output:-outalt-either-apparent-or-true-altitude-of-the-planet-depending-on-calcflag">Output: $outalt either apparent or true altitude of the planet, depending on $calcflag</a></li>
+        </ul>
+      </li>
+      <li><a href="#ref-swe_refrac_extended-inalt-geoalt-atpress-attemp-lapserate-calcflag">$ref = swe_refrac_extended($inalt, $geoalt, $atpress, $attemp, $lapserate, $calcflag);</a>
+        <ul>
+          <li><a href="#Input17">Input:</a></li>
+          <li><a href="#Output:-ref-hash-reference-which-contains22">Output: $ref hash reference, which contains:</a></li>
+        </ul>
+      </li>
+      <li><a href="#swe_set_lapse_rate-lapse_rate">swe_set_lapse_rate($lapse_rate);</a></li>
     </ul>
   </li>
   <li><a href="#Heliacal-Phenomena">Heliacal Phenomena</a>
     <ul>
-      <li><a href="#ref-swe_heliacal_ut-tjd_start-dgeo-datm-dobs-objname-type_event-iflag">$ref = swe_heliacal_ut($tjd_start, $dgeo, $datm, $dobs, $objname, $type_event, $iflag)</a></li>
-      <li><a href="#ref-swe_vis_limit_mag-tjd_start-dgeo-datm-dobs-objname-iflag">$ref = swe_vis_limit_mag($tjd_start, $dgeo, $datm, $dobs, $objname, $iflag)</a></li>
+      <li><a href="#ref-swe_heliacal_ut-tjd_start-dgeo-datm-dobs-objname-type_event-iflag">$ref = swe_heliacal_ut($tjd_start, $dgeo, $datm, $dobs, $objname, $type_event, $iflag)</a>
+        <ul>
+          <li><a href="#Input18">Input:</a></li>
+          <li><a href="#Output:-ref-hash-reference-which-contains23">Output: $ref hash reference, which contains:</a></li>
+        </ul>
+      </li>
+      <li><a href="#ref-swe_vis_limit_mag-tjd_start-dgeo-datm-dobs-objname-iflag">$ref = swe_vis_limit_mag($tjd_start, $dgeo, $datm, $dobs, $objname, $iflag)</a>
+        <ul>
+          <li><a href="#Input:-same-as-with-swe_heliacal_ut-but-type_event-is-missing">Input: same as with swe_heliacal_ut(), but type_event is missing.</a></li>
+          <li><a href="#Output:-ref-hash-reference-which-contains24">Output: $ref hash reference, which contains:</a></li>
+        </ul>
+      </li>
+      <li><a href="#ref-swe_heliacal_pheno_ut-tjd_ut-dgeo-datm-dobs-objname-type_event-iflag">$ref = swe_heliacal_pheno_ut($tjd_ut, $dgeo, $datm, $dobs, $objname, $type_event, $iflag)</a>
+        <ul>
+          <li><a href="#Input:-as-with-swe_heliacal_ut-tjd_ut-is-the-time-of-the-heliacal-event-as-calculated-by-swe_heliacal_ut">Input: as with swe_heliacal_ut(); $tjd_ut is the time of the heliacal event as calculated by swe_heliacal_ut().</a></li>
+          <li><a href="#Output:-ref-hash-reference-which-contains25">Output: $ref hash reference, which contains:</a></li>
+        </ul>
+      </li>
+      <li><a href="#ref-swe_heliacal_angle-tjd_ut-dgeo-datm-dobs-iflag-mag-azi_obj-azi_sun-azi_moon-alt_moon">$ref = swe_heliacal_angle($tjd_ut, $dgeo, $datm, $dobs, $iflag, $mag, $azi_obj, $azi_sun, $azi_moon, $alt_moon)</a>
+        <ul>
+          <li><a href="#Output:-ref-hash-reference-which-contains26">Output: $ref hash reference, which contains:</a></li>
+        </ul>
+      </li>
+      <li><a href="#ref-swe_topo_arcus_visionis-tjd_ut-dgeo-datm-dobs-iflag-mag-azi_obj-alt_obj-azi_sun-azi_moon-alt_moon">$ref = swe_topo_arcus_visionis($tjd_ut, $dgeo, $datm, $dobs, $iflag, $mag, $azi_obj, $alt_obj, $azi_sun, $azi_moon, $alt_moon)</a>
+        <ul>
+          <li><a href="#Output:-ref-hash-reference-which-contains27">Output: $ref hash reference, which contains:</a></li>
+        </ul>
+      </li>
     </ul>
   </li>
-  <li><a href="#Normalisation-to-360-and-Angles-between-Ecliptic-Points">Normalisation to 360&deg; and Angles between Ecliptic Points</a>
+  <li><a href="#Astronomical-Models">Astronomical Models</a>
+    <ul>
+      <li><a href="#swe_set_astro_models-samod-iflag">swe_set_astro_models($samod, $iflag);</a></li>
+      <li><a href="#sdet-swe_get_astro_models-samod-iflag">$sdet = swe_get_astro_models($samod, $iflag);</a></li>
+      <li><a href="#swe_set_interpolate_nut-do_interpolate">swe_set_interpolate_nut($do_interpolate);</a></li>
+    </ul>
+  </li>
+  <li><a href="#Normalisation-to-360-and-Angles-between-Points-on-a-Circle">Normalisation to 360&deg; and Angles between Points on a Circle</a>
     <ul>
       <li><a href="#ddeg-swe_degnorm-ddeg">$ddeg = swe_degnorm($ddeg);</a></li>
       <li><a href="#drad-swe_radnorm-drad">$drad = swe_radnorm($drad);</a></li>
@@ -242,7 +351,14 @@
       <li><a href="#drad-swe_difrad2n-drad1-drad2">$drad = swe_difrad2n($drad1, $drad2);</a></li>
       <li><a href="#ddeg-swe_deg_midp-ddeg1-ddeg2">$ddeg = swe_deg_midp($ddeg1, $ddeg2);</a></li>
       <li><a href="#drad-swe_rad_midp-drad1-drad2">$drad = swe_rad_midp($drad1, $drad2);</a></li>
-      <li><a href="#ref-swe_split_deg-ddeg-splitflag">$ref swe_split_deg($ddeg, $splitflag);</a></li>
+      <li><a href="#l-swe_d2l-x">$l = swe_d2l($x);</a></li>
+      <li><a href="#Functions-with-centiseconds">Functions with centiseconds</a></li>
+      <li><a href="#ref-swe_split_deg-ddeg-splitflag">$ref = swe_split_deg($ddeg, $splitflag);</a>
+        <ul>
+          <li><a href="#Input19">Input:</a></li>
+          <li><a href="#Output-ref-hash-reference-with-these-fields">Output $ref hash reference with these fields</a></li>
+        </ul>
+      </li>
     </ul>
   </li>
   <li><a href="#SEE-ALSO">SEE ALSO</a></li>
@@ -347,6 +463,26 @@
 
 <p>Function returns path in which the dynamical Swiss Ephemeris library libswe.so resides. If it is running with a DLL, then it returns the path of the DLL. If SwissEph.so is linked statically with libswe.a, the path of SwissEph.so is returned.</p>
 
+<h2 id="denum-swe_get_denum">$denum = swe_get_denum();</h2>
+
+<p>Function returns the number of the JPL ephemeris on which the current ephemeris data are based, e.g. 441 for DE441 (Swiss Ephemeris 3).</p>
+
+<h2 id="ref-swe_get_current_file_data-ifno">$ref = swe_get_current_file_data($ifno);</h2>
+
+<p>Function returns data of the ephemeris file used in the last call of swe_calc() or swe_fixstar().</p>
+
+<h3 id="Input:-ifno-0-planet-file-sepl-.se3-or-JPL-file-3-asteroid-or-planetary-moon-file-4-star-file-1-and-2-are-unused-in-SE3">Input: $ifno 0 planet file (sepl*.se3) or JPL file, 3 asteroid or planetary moon file, 4 star file (1 and 2 are unused in SE3)</h3>
+
+<h3 id="Output:-ref-hash-reference-which-contains1">Output: $ref hash reference, which contains:</h3>
+
+<pre><code>  -&gt;fnam     file name; undef if there are no data for $ifno.
+             The built-in ephemeris (1200 CE - 2400 CE) is returned as the
+             bare file name sepl_12.se3 or sepl_18.se3, a file on disk with its directory.
+  -&gt;tfstart  start date of the file (Julian day)
+  -&gt;tfend    end date of the file (Julian day)
+  -&gt;denum    number of the JPL ephemeris the file is based on
+             (tfstart, tfend and denum are 0 for a JPL file or a star file)</code></pre>
+
 <h1 id="Opening-and-Closing-the-Ephemeris">Opening and Closing the Ephemeris</h1>
 
 <h2 id="swe_set_ephe_path-path">swe_set_ephe_path($path);</h2>
@@ -378,11 +514,25 @@
 
 <p>The function does no range check on input values. For example, month = 4, day = 31 will be interpreted like monht = 5, day = 1.</p>
 
+<h2 id="ref-swe_date_conversion-year-month-day-hour-calendar">$ref = swe_date_conversion($year, $month, $day, $hour, $calendar);</h2>
+
+<p>Function calculates the Julian day number like swe_julday() and checks in addition whether the date is legal.</p>
+
+<h3 id="Input">Input:</h3>
+
+<pre><code>  $year, $month, $day, $hour   date; $hour in decimal hours
+  $calendar  &#39;g&#39; for Gregorian, &#39;j&#39; for Julian calendar</code></pre>
+
+<h3 id="Output:-ref-hash-reference-which-contains2">Output: $ref hash reference, which contains:</h3>
+
+<pre><code>  -&gt;retval   0 (OK) if the date is legal, -1 (ERR) if not
+  -&gt;tjd      Julian day number</code></pre>
+
 <h2 id="ref-swe_revjul-tjd-calflag">$ref = swe_revjul($tjd, $calflag);</h2>
 
 <p>Function calculates the calendar date of a given julian day number. $calflag is optional, vide explanation of swe_julday( ).</p>
 
-<h3 id="Output:-ref-hash-reference-which-contains1">Output: $ref hash reference, which contains:</h3>
+<h3 id="Output:-ref-hash-reference-which-contains3">Output: $ref hash reference, which contains:</h3>
 
 <pre><code>      -&gt;iyar   year
       -&gt;imon   month
@@ -401,7 +551,7 @@
 <pre><code>    year ... sec     date and time (sec may be a double)
     dtimezone       timezone offset, in hours</code></pre>
 
-<h3 id="Output:-ref-hash-reference-which-contains2">Output: $ref hash reference, which contains:</h3>
+<h3 id="Output:-ref-hash-reference-which-contains4">Output: $ref hash reference, which contains:</h3>
 
 <pre><code>      -&gt;iyear_out   year
       -&gt;imonth_out  month
@@ -420,7 +570,7 @@
 
 <p>Function calculates the Julian Daynumber from a calendar date in UTC. As for the input, note that dsec is a double. $calflag is optional, see explanation of swe_julday( ). Note: 60 &lt;= dsec &lt; 61 is allowed, if it is a valid leap second.</p>
 
-<h3 id="Output:-ref-hash-reference-which-contains3">Output: $ref hash reference, which contains:</h3>
+<h3 id="Output:-ref-hash-reference-which-contains5">Output: $ref hash reference, which contains:</h3>
 
 <pre><code>      -&gt;retval ERR or OK
       -&gt;serr   Error string, on error only
@@ -431,7 +581,7 @@
 
 <p>Function calculates the calendar date UTC for a given Julian day number, where the Julian day number is ET (TT). $calflag is optional, see explanation of swe_julday( ).</p>
 
-<h3 id="Output:-ref-hash-reference-which-contains4">Output: $ref hash reference, which contains:</h3>
+<h3 id="Output:-ref-hash-reference-which-contains6">Output: $ref hash reference, which contains:</h3>
 
 <pre><code>      -&gt;iyar   year
       -&gt;imon   month
@@ -445,7 +595,7 @@
 
 <p>Function calculates the calendar date UTC for a given Julian day number, where the Julian day number is UT (UT1). $calflag is optional, see explanation of swe_julday( ).</p>
 
-<h3 id="Output:-ref-hash-reference-which-contains5">Output: $ref hash reference, which contains:</h3>
+<h3 id="Output:-ref-hash-reference-which-contains7">Output: $ref hash reference, which contains:</h3>
 
 <pre><code>      -&gt;iyar   year
       -&gt;imon   month
@@ -475,7 +625,7 @@
 
 <p>Function calculates Delta T for a given Julian day number in Ephemeris Time. Delta T value is adjusted to ephemeris chosen.</p>
 
-<h3 id="Input">Input:</h3>
+<h3 id="Input1">Input:</h3>
 
 <pre><code>  $tjd_ut   Julian day number, Universal Time
   $epheflag Ephemeris flag SEFLG_SWIEPH, SEFLG_JPLEPH, or SEFLG_MOSEPH</code></pre>
@@ -510,7 +660,7 @@
 
 <p>Function calculates sidereal time in hours</p>
 
-<h3 id="Input1">Input:</h3>
+<h3 id="Input2">Input:</h3>
 
 <p>$tjd_ut Julian day number in Universal Time $eps Obliquity of ecliptic, degrees $nut Nutation in longitude, degrees</p>
 
@@ -524,7 +674,7 @@
 
 <h3 id="Input:-tjd_ut-Julian-day-number-Universal-Time1">Input: $tjd_ut Julian day number, Universal Time</h3>
 
-<h3 id="Output:-ref-hash-reference-which-contains6">Output: $ref hash reference, which contains:</h3>
+<h3 id="Output:-ref-hash-reference-which-contains8">Output: $ref hash reference, which contains:</h3>
 
 <pre><code>        -&gt; retval     OK or ERR
         -&gt; time_equ   time equation in days
@@ -536,12 +686,12 @@
 
 <p>Function converts Local Mean Time to Local Apparent Time</p>
 
-<h3 id="Input2">Input:</h3>
+<h3 id="Input3">Input:</h3>
 
 <pre><code>        $tjd_lmt Julian day number, Local Mean Time
         $geolon  geographic longitude</code></pre>
 
-<h3 id="Output:-ref-hash-reference-which-contains7">Output: $ref hash reference, which contains:</h3>
+<h3 id="Output:-ref-hash-reference-which-contains9">Output: $ref hash reference, which contains:</h3>
 
 <pre><code>          -&gt; retval     OK or ERR
           -&gt; tjd_lat   Julian day number, Local Apparent time
@@ -551,12 +701,12 @@
 
 <p>Function converts Local Apparent Time to Local Mean Time</p>
 
-<h3 id="Input3">Input:</h3>
+<h3 id="Input4">Input:</h3>
 
 <pre><code>        $tjd_lat Julian day number, Local Apparent Time
         $geolon  geographic longitude</code></pre>
 
-<h3 id="Output:-ref-hash-reference-which-contains8">Output: $ref hash reference, which contains:</h3>
+<h3 id="Output:-ref-hash-reference-which-contains10">Output: $ref hash reference, which contains:</h3>
 
 <pre><code>        -&gt; retval     OK or ERR
         -&gt; tjd_lmt   Julian day number, Local Mean time
@@ -568,13 +718,13 @@
 
 <p>Function calculates the position of a planet or asteroid.</p>
 
-<h3 id="Input4">Input:</h3>
+<h3 id="Input5">Input:</h3>
 
 <pre><code>        $tjd_et  Julian day number, Ephemeris Time
         $ipl     Planet identification number (see below)
         $iflag   Calculation specifications (see below)</code></pre>
 
-<h3 id="Output:-ref-hash-reference-which-contains9">Output: $ref hash reference, which contains:</h3>
+<h3 id="Output:-ref-hash-reference-which-contains11">Output: $ref hash reference, which contains:</h3>
 
 <pre><code>        -&gt; retval     ERR or $iflag; $iflag may have been corrected
         -&gt; serr  Error string, on error only
@@ -585,13 +735,13 @@
 
 <p>Function does the same as swe_calc(), but for a Universal Time Julian day number.</p>
 
-<h3 id="Input5">Input:</h3>
+<h3 id="Input6">Input:</h3>
 
 <pre><code>        $tjd_ut  Julian day number, Universal Time
         $ipl     Planet identification number (see below)
         $iflag   Calculation specifications (see below)</code></pre>
 
-<h3 id="Output:-ref-hash-reference-which-contains10">Output: $ref hash reference, which contains:</h3>
+<h3 id="Output:-ref-hash-reference-which-contains12">Output: $ref hash reference, which contains:</h3>
 
 <pre><code>        -&gt; retval     ERR or $iflag; $iflag may have been corrected
         -&gt; serr  Error string, on error only
@@ -602,14 +752,14 @@
 
 <p>Function calculates the position of a planet or asteroid, relative to a center object iplctr</p>
 
-<h3 id="Input6">Input:</h3>
+<h3 id="Input7">Input:</h3>
 
 <pre><code>        $tjd_et  Julian day number, Ephemeris Time
         $ipl     Planet identification number (see below)
         $iplctr  center planet number
         $iflag   Calculation specifications (see below)</code></pre>
 
-<h3 id="Output:-ref-hash-reference-which-contains11">Output: $ref hash reference, which contains:</h3>
+<h3 id="Output:-ref-hash-reference-which-contains13">Output: $ref hash reference, which contains:</h3>
 
 <pre><code>        -&gt; retval     ERR or $iflag; $iflag may have been corrected
         -&gt; serr  Error string, on error only
@@ -679,7 +829,7 @@
           $geolat  Geographical latitude
           $geoalt  Height above sea level in meters</code></pre>
 
-<h2 id="swe_set_ayanamsa-isidmode-t0-ayan_t0">swe_set_ayanamsa($isidmode, t0, ayan_t0);</h2>
+<h2 id="swe_set_sid_mode-isidmode-t0-ayan_t0">swe_set_sid_mode($isidmode, $t0, $ayan_t0);</h2>
 
 <pre><code>  Function sets the ayanamsa for the calculation of sidereal positions
   of planets or fixed stars. Call this function before calling swe_calc( )
@@ -692,8 +842,8 @@
                     0, if you use a predefined ayanamsa
 
   Predefined ayanamsas:
-  SE_SIDM_FAGAN_BRADLEY, SE_SIDM_LAHIRI. For the other predefined 
-  ayanamsas, please study the C Programmer&#39;s Manual.</code></pre>
+  SE_SIDM_FAGAN_BRADLEY, SE_SIDM_LAHIRI, ... up to SE_NSIDM_PREDEF - 1.
+  For the other predefined ayanamsas, please study the C Programmer&#39;s Manual.</code></pre>
 
 <h2 id="daya-swe_get_ayanamsa-tjd_et">$daya = swe_get_ayanamsa($tjd_et);</h2>
 
@@ -729,6 +879,176 @@
 <h2 id="ayanam-swe_get_ayanamsa_name-isidmode">$ayanam = swe_get_ayanamsa_name($isidmode);</h2>
 
 <pre><code>  Function returns the name of the ayanamsa.</code></pre>
+
+<h1 id="Crossings-of-Sun-Moon-helipcentric-planets">Crossings of Sun, Moon, helipcentric planets</h1>
+
+<h2 id="ref-swe_solcross-x2cross-jd_et-iflag">$ref = swe_solcross($x2cross, $jd_et, $iflag)</h2>
+
+<p>Function computes Sun&#39;s crossing over some longitude</p>
+
+<h3 id="Input8">Input:</h3>
+
+<pre><code>        $x2cross  ecliptic longitude (or equatorial RA) to be crossed
+        $jd_et    start date (ephemeris time)
+        $iflag    Calculation specifications, for example
+                SEFLG_HELCTR (crossing of Earth instead of Sun)
+                SEFLG_TRUEPOS
+                SEFLG_NONUT
+                SEFLG_EQUATORIAL</code></pre>
+
+<h3 id="Output:-ref-hash-reference-which-contains14">Output: $ref hash reference, which contains:</h3>
+
+<pre><code>        -&gt; jx    crossing time,if no error
+        -&gt; retval       OK or ERR
+        -&gt; serr  Error string, on error only
+        </code></pre>
+
+<h2 id="ref-swe_solcross_ut-x2cross-jd_ut-iflag">$ref = swe_solcross_ut($x2cross, $jd_ut, $iflag)</h2>
+
+<p>Function computes Sun&#39;s crossing over some longitude</p>
+
+<h3 id="Input9">Input:</h3>
+
+<pre><code>        $x2cross  ecliptic longitude (or equatorial RA) to be crossed
+        $jd_ut    start date (Universal time)
+        $iflag    Calculation specifications, for example
+                SEFLG_HELCTR (crossing of Earth instead of Sun)
+                SEFLG_TRUEPOS
+                SEFLG_NONUT
+                SEFLG_EQUATORIAL</code></pre>
+
+<h3 id="Output:-ref-hash-reference-which-contains15">Output: $ref hash reference, which contains:</h3>
+
+<pre><code>        -&gt; jx    crossing time,if no error
+        -&gt; retval       OK or ERR
+        -&gt; serr  Error string, on error only
+        </code></pre>
+
+<h2 id="ref-swe_mooncross-x2cross-jd_et-iflag">$ref = swe_mooncross($x2cross, $jd_et, $iflag)</h2>
+
+<p>Function computes Moon&#39;s crossing over some longitude</p>
+
+<h3 id="Input10">Input:</h3>
+
+<pre><code>        $x2cross  ecliptic longitude (or equatorial RA) to be crossed
+        $jd_et    start date (ephemeris time)
+        $iflag    Calculation specifications, for example
+                SEFLG_HELCTR (crossing of Earth instead of Sun)
+                SEFLG_TRUEPOS
+                SEFLG_NONUT
+                SEFLG_EQUATORIAL</code></pre>
+
+<h3 id="Output:-ref-hash-reference-which-contains16">Output: $ref hash reference, which contains:</h3>
+
+<pre><code>        -&gt; jx    crossing time,if no error
+        -&gt; retval       OK or ERR
+        -&gt; serr  Error string, on error only
+        </code></pre>
+
+<h2 id="ref-swe_mooncross_ut-x2cross-jd_ut-iflag">$ref = swe_mooncross_ut($x2cross, $jd_ut, $iflag)</h2>
+
+<p>Function computes Moon&#39;scrossing over some longitude</p>
+
+<h3 id="Input11">Input:</h3>
+
+<pre><code>        $x2cross  ecliptic longitude (or equatorial RA) to be crossed
+        $jd_ut    start date (Universal time)
+        $iflag    Calculation specifications, for example
+                SEFLG_HELCTR (crossing of Earth instead of Sun)
+                SEFLG_TRUEPOS
+                SEFLG_NONUT
+                SEFLG_EQUATORIAL</code></pre>
+
+<h3 id="Output:-ref-hash-reference-which-contains17">Output: $ref hash reference, which contains:</h3>
+
+<pre><code>        -&gt; jx    crossing time,if no error
+        -&gt; retval       OK or ERR
+        -&gt; serr  Error string, on error only
+        </code></pre>
+
+<h2 id="ref-swe_mooncross_node-jd_et-iflag">$ref = swe_mooncross_node($jd_et, $iflag)</h2>
+
+<p>Function computes Moon&#39;s crossing its true node, i.e. through zero latitude</p>
+
+<h3 id="Input12">Input:</h3>
+
+<pre><code>        $jd_et    start date (ephemeris time)
+        $iflag    Calculation specifications, for example</code></pre>
+
+<h3 id="Output:-ref-hash-reference-which-contains18">Output: $ref hash reference, which contains:</h3>
+
+<pre><code>        -&gt; jx    crossing time,if no error
+        -&gt; xlon  longitude at crossing time
+        -&gt; xlat  latitude at crossing time (very near zero)
+        -&gt; retval       OK or ERR
+        -&gt; serr  Error string, on error only
+        </code></pre>
+
+<h2 id="ref-swe_mooncross_node_ut-jd_et-iflag">$ref = swe_mooncross_node_ut($jd_et, $iflag)</h2>
+
+<p>Function computes Moon&#39;s crossing its true node, i.e. through zero latitude</p>
+
+<h3 id="Input13">Input:</h3>
+
+<pre><code>        $jd_ut    start date (universal time)
+        $iflag    Calculation specifications, for example</code></pre>
+
+<h3 id="Output:-ref-hash-reference-which-contains19">Output: $ref hash reference, which contains:</h3>
+
+<pre><code>        -&gt; jx    crossing time,if no error, Universal time
+        -&gt; xlon  longitude at crossing time
+        -&gt; xlat  latitude at crossing time (very near zero)
+        -&gt; retval       OK or ERR
+        -&gt; serr  Error string, on error only
+        </code></pre>
+
+<h2 id="ref-swe_helio_cross-ipl-x2cross-jd_et-iflag-dir">$ref = swe_helio_cross($ipl, $x2cross, $jd_et, $iflag, $dir)</h2>
+
+<p>Function computes a planet&#39;s heliocentric crossing over some longitude</p>
+
+<h3 id="Input14">Input:</h3>
+
+<pre><code>        $ipl      planet number
+        $x2cross  ecliptic longitude (or equatorial RA) to be crossed
+        $jd_et    start date (ephemeris time)
+        $iflag    Calculation specifications, for example
+                SEFLG_TRUEPOS
+                SEFLG_NONUT
+                SEFLG_EQUATORIAL
+        $dir    direction of search
+                &gt;= 0    forward in time
+                -1      backward in time</code></pre>
+
+<h3 id="Output:-ref-hash-reference-which-contains20">Output: $ref hash reference, which contains:</h3>
+
+<pre><code>        -&gt; jx    crossing time,if no error
+        -&gt; retval       OK or ERR
+        -&gt; serr  Error string, on error only
+        </code></pre>
+
+<h2 id="ref-swe_helio_cross_ut-ipl-x2cross-jd_ut-iflag-dir">$ref = swe_helio_cross_ut($ipl, $x2cross, $jd_ut, $iflag, $dir)</h2>
+
+<p>Function computes a planet&#39;s heliocentric crossing over some longitude, in Universal time</p>
+
+<h3 id="Input15">Input:</h3>
+
+<pre><code>        $ipl      planet number
+        $x2cross  ecliptic longitude (or equatorial RA) to be crossed
+        $jd_ut    start date (Universal time)
+        $iflag    Calculation specifications, for example
+                SEFLG_TRUEPOS
+                SEFLG_NONUT
+                SEFLG_EQUATORIAL
+        $dir    direction of search
+                &gt;= 0    forward in time
+                -1      backward in time</code></pre>
+
+<h3 id="Output:-ref-hash-reference-which-contains21">Output: $ref hash reference, which contains:</h3>
+
+<pre><code>        -&gt; jx    crossing time,if no error
+        -&gt; retval       OK or ERR
+        -&gt; serr  Error string, on error only
+        </code></pre>
 
 <h1 id="Positions-of-Fixed-Stars">Positions of Fixed Stars</h1>
 
@@ -795,7 +1115,7 @@
           -&gt; magnitude
           -&gt; hor_parallax   Horizontal parallax of the Moon.</code></pre>
 
-<h2 id="ref-swe_pheno-tjd_et-ipl-iflag1">$ref = swe_pheno($tjd_et, $ipl, $iflag);</h2>
+<h2 id="ref-swe_pheno_ut-tjd_ut-ipl-iflag">$ref = swe_pheno_ut($tjd_ut, $ipl, $iflag);</h2>
 
 <pre><code>  Function does the same as swe_pheno( ), but for a Universal Time
   Julian day number.</code></pre>
@@ -1390,95 +1710,95 @@
 
 <h2 id="outalt-swe_refrac-inalt-atpress-attemp-calcflag">$outalt = swe_refrac($inalt, $atpress, $attemp, $calcflag);</h2>
 
-<pre><code>  Function calculates true altitude from apparent altitude or
-  apparent altitude from true altitude.
+<p>Function calculates true altitude from apparent altitude or apparent altitude from true altitude.</p>
 
-  Input:  $inalt    true or apparent altitude of a planet, depending
-                    on $calcflag
-          $atpress  Atmospheric pressure in hPa (mbar)
-          $attemp   Atmospheric temperature in degree C
-          $calcflag either SE_CALC_APP_TO_TRUE or SE_CALC_TRUE_TO_APP
+<h3 id="Input16">Input:</h3>
 
-  Output: $outalt   either apparent or true altitude of the planet,
-                    depending on $calcflag
+<pre><code>        $inalt    true or apparent altitude of a planet, depending on $calcflag
+        $atpress  Atmospheric pressure in hPa (mbar)
+        $attemp   Atmospheric temperature in degree C
+        $calcflag either SE_CALC_APP_TO_TRUE or SE_CALC_TRUE_TO_APP</code></pre>
 
-  For more detailed information, read the C Programmer&#39;s Manual.</code></pre>
+<h3 id="Output:-outalt-either-apparent-or-true-altitude-of-the-planet-depending-on-calcflag">Output: $outalt either apparent or true altitude of the planet, depending on $calcflag</h3>
+
+<pre><code>  For more detailed information, read the C Programmer&#39;s Manual.</code></pre>
 
 <h2 id="ref-swe_refrac_extended-inalt-geoalt-atpress-attemp-lapserate-calcflag">$ref = swe_refrac_extended($inalt, $geoalt, $atpress, $attemp, $lapserate, $calcflag);</h2>
 
-<pre><code>  Function calculates true altitude from apparent altitude or
-  apparent altitude from true altitude.
-  It does the same as swe_refrac(), but is more skilled. 
-  (see C Programmer&#39;s Manual)
+<p>Function calculates true altitude from apparent altitude or apparent altitude from true altitude. It does the same as swe_refrac(), but is more skilled. (see C Programmer&#39;s Manual)</p>
 
-  Input:  $inalt    true or apparent altitude of a planet, depending
-                    on $calcflag
-          $geoalt   altitude of observer above sea level in meters
-          $atpress  Atmospheric pressure in hPa (mbar)
-          $attemp   Atmospheric temperature in degree C
-          $lapserate (dT/dh) [&deg;K/m]
-          $calcflag either SE_CALC_APP_TO_TRUE or SE_CALC_TRUE_TO_APP
+<h3 id="Input17">Input:</h3>
 
-  Output: $ref      hash reference, which contains:
+<pre><code>        $inalt    true or apparent altitude of a planet, depending on $calcflag
+        $geoalt   altitude of observer above sea level in meters
+        $atpress  Atmospheric pressure in hPa (mbar)
+        $attemp   Atmospheric temperature in degree C
+        $lapserate (dT/dh) [&deg;K/m]
+        $calcflag either SE_CALC_APP_TO_TRUE or SE_CALC_TRUE_TO_APP</code></pre>
 
-          -&gt;retval  OK or ERR
-          -&gt;serr    Error string, on error only
-          -&gt;dret    Array reference for an array which contains the values of
-                    the following hash members:
-          -&gt;alt_true 
-          -&gt;alt_apparent 
-          -&gt;refraction
-          -&gt;dip     Dip of the horizon 
+<h3 id="Output:-ref-hash-reference-which-contains22">Output: $ref hash reference, which contains:</h3>
+
+<pre><code>        -&gt;retval  OK or ERR
+        -&gt;serr    Error string, on error only
+        -&gt;dret    Array reference for an array which contains the values of the following hash members:
+        -&gt;alt_true 
+        -&gt;alt_apparent 
+        -&gt;refraction
+        -&gt;dip     Dip of the horizon 
 
   For more detailed information, read the C Programmer&#39;s Manual.</code></pre>
+
+<h2 id="swe_set_lapse_rate-lapse_rate">swe_set_lapse_rate($lapse_rate);</h2>
+
+<p>Function sets the atmospheric lapse rate dT/dh in K/m used for refraction (default 0.0065).</p>
 
 <h1 id="Heliacal-Phenomena">Heliacal Phenomena</h1>
 
 <h2 id="ref-swe_heliacal_ut-tjd_start-dgeo-datm-dobs-objname-type_event-iflag">$ref = swe_heliacal_ut($tjd_start, $dgeo, $datm, $dobs, $objname, $type_event, $iflag)</h2>
 
-<pre><code>  Function calls mornig first, morning last, evening first, or 
-  evening last of a planet or fixed star.
+<p>Function calls mornig first, morning last, evening first, or evening last of a planet or fixed star.</p>
 
-  Input:  $tjd_start    start date for search
-          $dgeo         array pointer (geogr. longitude, latitude, height)
-          $datm         array pointer (atm. pressure, temperature, 
-                        relative humidity, visibility/extinction coeffictient)
-          $dobs         array pointer (observer age, Snellen ratio, 
-                        is_binocular, telescope magnification, telescope
-                        diameter, telescope transmission)
-          $objname      string: object name
-          $type_event   SE_HELIACAL_RISING (1)
-                        SE_HELIACAL_SETTING (2)
-                        SE_EVENING_FIRST (3)
-                        SE_MORNING_LAST (4)
-          $iflag        ephemeris flag, can be combined with the 
-                        following flags:
-                        SE_HELFLAG_LONG_SEARCH     search until found
-                        SE_HELFLAG_HIGH_PRECISION  slower but preciser
-                        SE_HELFLAG_NO_DETAILS      very fast, no details
-                        SE_HELFLAG_OPTICAL_PARAMS  binocular/telescope
-                        (for more info, please read the Swiss Ephemeris
-                        Programmer&#39;s Manual swephprg.doc)
+<h3 id="Input18">Input:</h3>
 
-  Output: $ref      hash reference, which contains:
+<pre><code>        $tjd_start    start date for search
+        $dgeo         array pointer (geogr. longitude, latitude, height)
+        $datm         array pointer (atm. pressure, temperature, 
+                      relative humidity, visibility/extinction coeffictient)
+        $dobs         array pointer (observer age, Snellen ratio, 
+                      is_binocular, telescope magnification, telescope
+                      diameter, telescope transmission)
+        $objname      string: object name
+        $type_event   SE_HELIACAL_RISING (1)
+                      SE_HELIACAL_SETTING (2)
+                      SE_EVENING_FIRST (3)
+                      SE_MORNING_LAST (4)
+        $iflag        ephemeris flag, can be combined with the 
+                      following flags:
+                      SE_HELFLAG_LONG_SEARCH     search until found
+                      SE_HELFLAG_HIGH_PRECISION  slower but preciser
+                      SE_HELFLAG_NO_DETAILS      very fast, no details
+                      SE_HELFLAG_OPTICAL_PARAMS  binocular/telescope
+                      (for more info, please read the Swiss Ephemeris
+                      Programmer&#39;s Manual swephprg.doc)</code></pre>
 
-          -&gt;retval      OK or ERR
-          -&gt;serr        error or warning message
-          -&gt;tstart      start of visibility (jd)
-          -&gt;topt        optimum visibility (jd)
-          -&gt;tend        end of visibility (jd)
-          -&gt;dret        array of doubles, contains tstart, topt, tend.</code></pre>
+<h3 id="Output:-ref-hash-reference-which-contains23">Output: $ref hash reference, which contains:</h3>
+
+<pre><code>        -&gt;retval      OK or ERR
+        -&gt;serr        error or warning message
+        -&gt;tstart      start of visibility (jd)
+        -&gt;topt        optimum visibility (jd)
+        -&gt;tend        end of visibility (jd)
+        -&gt;dret        array of doubles, contains tstart, topt, tend.</code></pre>
 
 <h2 id="ref-swe_vis_limit_mag-tjd_start-dgeo-datm-dobs-objname-iflag">$ref = swe_vis_limit_mag($tjd_start, $dgeo, $datm, $dobs, $objname, $iflag)</h2>
 
-<pre><code>  Function calculates magnitude limit for observation of a body under
-  the specified conditions.
+<p>Function calculates magnitude limit for observation of a body under the specified conditions.</p>
 
-  Input:  same as with swe_heliacal_ut(), but type_event is missing.
+<h3 id="Input:-same-as-with-swe_heliacal_ut-but-type_event-is-missing">Input: same as with swe_heliacal_ut(), but type_event is missing.</h3>
 
-  Output: $ref        hash reference, which contains:
+<h3 id="Output:-ref-hash-reference-which-contains24">Output: $ref hash reference, which contains:</h3>
 
-          -&gt;retval    can have the following values:
+<pre><code>          -&gt;retval    can have the following values:
                       -2        Object is below the horizon
                       -1 (ERR)  Error
                        0 (OK)   Ok, photopic vision
@@ -1497,48 +1817,114 @@
                       - altitudes and azimuts of object, Sun, and Moon.
   </code></pre>
 
-<h1 id="Normalisation-to-360-and-Angles-between-Ecliptic-Points">Normalisation to 360&deg; and Angles between Ecliptic Points</h1>
+<h2 id="ref-swe_heliacal_pheno_ut-tjd_ut-dgeo-datm-dobs-objname-type_event-iflag">$ref = swe_heliacal_pheno_ut($tjd_ut, $dgeo, $datm, $dobs, $objname, $type_event, $iflag)</h2>
+
+<p>Function provides data that are relevant for the calculation of heliacal risings and settings, mostly used for test purposes.</p>
+
+<h3 id="Input:-as-with-swe_heliacal_ut-tjd_ut-is-the-time-of-the-heliacal-event-as-calculated-by-swe_heliacal_ut">Input: as with swe_heliacal_ut(); $tjd_ut is the time of the heliacal event as calculated by swe_heliacal_ut().</h3>
+
+<h3 id="Output:-ref-hash-reference-which-contains25">Output: $ref hash reference, which contains:</h3>
+
+<pre><code>  -&gt;retval    OK (0) or ERR (-1)
+  -&gt;serr      error string, on error only
+  -&gt;dret      array reference with 31 values; see the C Programmer&#39;s Manual,
+              swe_heliacal_pheno_ut(), for their meaning
+              (0 topocentric altitude of object, 1 apparent altitude, ...)</code></pre>
+
+<h2 id="ref-swe_heliacal_angle-tjd_ut-dgeo-datm-dobs-iflag-mag-azi_obj-azi_sun-azi_moon-alt_moon">$ref = swe_heliacal_angle($tjd_ut, $dgeo, $datm, $dobs, $iflag, $mag, $azi_obj, $azi_sun, $azi_moon, $alt_moon)</h2>
+
+<p>Function calculates the heliacal angle (minimum of the topocentric arcus visionis over the altitude of the object) for an object of magnitude $mag. $dgeo, $datm and $dobs are as with swe_heliacal_ut().</p>
+
+<h3 id="Output:-ref-hash-reference-which-contains26">Output: $ref hash reference, which contains:</h3>
+
+<pre><code>  -&gt;retval    OK (0) or ERR (-1)
+  -&gt;serr      error string, on error only
+  -&gt;dret      array reference with 3 values: [0] altitude of the object,
+              [1] topocentric arcus visionis, [2] [0] - [1]</code></pre>
+
+<h2 id="ref-swe_topo_arcus_visionis-tjd_ut-dgeo-datm-dobs-iflag-mag-azi_obj-alt_obj-azi_sun-azi_moon-alt_moon">$ref = swe_topo_arcus_visionis($tjd_ut, $dgeo, $datm, $dobs, $iflag, $mag, $azi_obj, $alt_obj, $azi_sun, $azi_moon, $alt_moon)</h2>
+
+<p>Function calculates the topocentric arcus visionis for an object of magnitude $mag at altitude $alt_obj. $dgeo, $datm and $dobs are as with swe_heliacal_ut().</p>
+
+<h3 id="Output:-ref-hash-reference-which-contains27">Output: $ref hash reference, which contains:</h3>
+
+<pre><code>  -&gt;retval    OK (0) or ERR (-1)
+  -&gt;serr      error string, on error only
+  -&gt;dret      topocentric arcus visionis in degrees</code></pre>
+
+<h1 id="Astronomical-Models">Astronomical Models</h1>
+
+<h2 id="swe_set_astro_models-samod-iflag">swe_set_astro_models($samod, $iflag);</h2>
+
+<p>Function sets the astronomical models (Delta T, precession, nutation, frame bias, sidereal time) with a string of model numbers, as with the option -amod of swetest, e.g. &quot;0,0,0,0,0,0,0,0&quot; for the defaults. See the constants SE_MODEL_* and SEMOD_* and the C Programmer&#39;s Manual.</p>
+
+<h2 id="sdet-swe_get_astro_models-samod-iflag">$sdet = swe_get_astro_models($samod, $iflag);</h2>
+
+<p>Function returns a description of the astronomical models in use. If $samod is defined, the models are set first with it, as with swe_set_astro_models(); a &#39;+&#39; in $samod adds the list of all available models. Use undef to describe the current models without changing them.</p>
+
+<h2 id="swe_set_interpolate_nut-do_interpolate">swe_set_interpolate_nut($do_interpolate);</h2>
+
+<p>With $do_interpolate = 1, nutation is interpolated (faster); with 0 it is computed for every date (default).</p>
+
+<h1 id="Normalisation-to-360-and-Angles-between-Points-on-a-Circle">Normalisation to 360&deg; and Angles between Points on a Circle</h1>
 
 <h2 id="ddeg-swe_degnorm-ddeg">$ddeg = swe_degnorm($ddeg);</h2>
 
-<pre><code>  Function normalises a value, which is &lt;0&deg; or &gt;360&deg; to a value between
-  0&deg; and 360&deg;.</code></pre>
+<p>Function normalises a value, which is &lt;0&deg; or &gt;360&deg; to a value between 0&deg; and 360&deg;.</p>
 
 <h2 id="drad-swe_radnorm-drad">$drad = swe_radnorm($drad);</h2>
 
-<pre><code>  Function normalises a value, which is &lt;0 or &gt;2PI to a value between
-  0 and 2PI.</code></pre>
+<p>Function normalises a value, which is &lt;0 or &gt;2PI to a value between 0 and 2PI.</p>
 
 <h2 id="ddeg-swe_difdegn-ddeg1-ddeg2">$ddeg = swe_difdegn($ddeg1, $ddeg2);</h2>
 
-<pre><code>  Function returns the swe_degnorm($deg1 - ddeg2).</code></pre>
+<p>Function returns the swe_degnorm($deg1 - ddeg2).</p>
 
 <h2 id="ddeg-swe_difdegn-ddeg1-ddeg21">$ddeg = swe_difdegn($ddeg1, $ddeg2);</h2>
 
-<pre><code>  Function returns the swe_degnorm($deg1 - ddeg2).</code></pre>
+<p>Function returns the swe_degnorm($deg1 - ddeg2).</p>
 
 <h2 id="ddeg-swe_difdeg2n-ddeg1-ddeg2">$ddeg = swe_difdeg2n($ddeg1, $ddeg2);</h2>
 
-<pre><code>  Function returns the angle distance of $ddeg1 from $ddeg 2 as
-  a value between -180&deg; and +180&deg;.</code></pre>
+<p>Function returns the angle distance of $ddeg1 from $ddeg 2 as a value between -180&deg; and +180&deg;.</p>
 
 <h2 id="drad-swe_difrad2n-drad1-drad2">$drad = swe_difrad2n($drad1, $drad2);</h2>
 
-<pre><code>  Function returns the angle distance of $drad1 from $drad 2 as
-  a value between -PI and +PI.</code></pre>
+<p>Function returns the angle distance of $drad1 from $drad 2 as a value between -PI and +PI.</p>
 
 <h2 id="ddeg-swe_deg_midp-ddeg1-ddeg2">$ddeg = swe_deg_midp($ddeg1, $ddeg2);</h2>
 
-<pre><code>  Function returns the midpoint between the two positions.</code></pre>
+<p>Function returns the midpoint between the two positions.</p>
 
 <h2 id="drad-swe_rad_midp-drad1-drad2">$drad = swe_rad_midp($drad1, $drad2);</h2>
 
-<pre><code>  Function returns the midpoint between the two positions, in radians.</code></pre>
+<p>Function returns the midpoint between the two positions, in radians.</p>
 
-<h2 id="ref-swe_split_deg-ddeg-splitflag">$ref swe_split_deg($ddeg, $splitflag);</h2>
+<h2 id="l-swe_d2l-x">$l = swe_d2l($x);</h2>
 
-<pre><code>  Function returns a hash with fields ideg, imin, isec, dfrc, isgn
-  splitflag 
+<p>Function converts a double to an integer with rounding.</p>
+
+<h2 id="Functions-with-centiseconds">Functions with centiseconds</h2>
+
+<p>A centisecond is 1/100 arcsec; the values are 32-bit integers. These functions are no longer used in the Swiss Ephemeris, but still available.</p>
+
+<pre><code>  $cs = swe_csnorm($cs);              normalize to 0 .. 360 degrees
+  $cs = swe_difcsn($cs1, $cs2);       distance $cs1 - $cs2, normalized to 0 .. 360 degrees
+  $cs = swe_difcs2n($cs1, $cs2);      distance $cs1 - $cs2, normalized to -180 .. 180 degrees
+  $cs = swe_csroundsec($cs);          round to seconds, but at 29d59&#39;59&quot; always down
+  $s  = swe_cs2timestr($cs, $sep, $suppress_zero);  time string, e.g. &quot;12:32:03&quot;;
+                                      $sep separator character, $suppress_zero 1: omit zero seconds
+  $s  = swe_cs2lonlatstr($cs, $pchar, $mchar);  longitude or latitude string, e.g. &quot;8E30&quot;
+  $s  = swe_cs2degstr($cs);           degrees string</code></pre>
+
+<h2 id="ref-swe_split_deg-ddeg-splitflag">$ref = swe_split_deg($ddeg, $splitflag);</h2>
+
+<p>Functions splits a double degree value into fields, controlled by $splitflag bit settings:</p>
+
+<h3 id="Input19">Input:</h3>
+
+<pre><code>  $ddeg         value to be split
+  $splitflag    with these bit settings
   SE_SPLIT_DEG_ROUND_SEC  1;
   SE_SPLIT_DEG_ROUND_MIN =&gt; 2;
   SE_SPLIT_DEG_ROUND_DEG =&gt; 4;
@@ -1546,7 +1932,18 @@
   SE_SPLIT_DEG_KEEP_SIGN =&gt;16;   # don&#39;t round to next sign,
                                  # e.g. 29.9999999 will be rounded
                                  # to 29&deg;59&#39;59&quot; (or 29&deg;59&#39; or 29&deg;)
-  SE_SPLIT_DEG_KEEP_DEG =&gt; 32 
+  SE_SPLIT_DEG_KEEP_DEG =&gt; 32    # don&#39;t round to the next degree,
+                                 # e.g. 13.9999999 will be rounded 
+                                 # to 13&deg;59&#39;59&quot; (or 13&deg;59&#39; or 13&deg;)
+  SE_SPLIT_DEG_NAKSHATRA =&gt; 1024</code></pre>
+
+<h3 id="Output-ref-hash-reference-with-these-fields">Output $ref hash reference with these fields</h3>
+
+<pre><code>  -&gt;ideg        degrees
+  -&gt;imin        minutes
+  -&gt;isec        seconds, integer part
+  -&gt;dsecfr      fractional part of seconds (if not rounded)
+  -&gt;isgn        sign or Nakshatra number
   </code></pre>
 
 <h1 id="SEE-ALSO">SEE ALSO</h1>

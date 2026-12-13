@@ -13,7 +13,7 @@ WriteMakefile(
     PREREQ_PM         => {}, # e.g., Module::Name => 1.1
     ABSTRACT_FROM  => 'lib/SwissEph.pm', # retrieve abstract from module
     AUTHOR         => 'Alois Treindl <alois@astro.ch>',
-    LIBS              => ['-L/usr/local/lib64/swe -lswe'], 
+    LIBS              => ['-L/usr/local/lib64/swe -L/usr/local/lib64 -lswe'], 
     #LIBS              => [''],
     #MYEXTLIB     => '/home/swehome/libswe$(LIB_EXT)',
     DEFINE            => '', # e.g., '-DHAVE_SOMETHING'

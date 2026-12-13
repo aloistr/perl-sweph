@@ -185,17 +185,18 @@ extern "C" {
  */
 #define SEFLG_JPLEPH    1       /* use JPL ephemeris */
 #define SEFLG_SWIEPH    2       /* use SWISSEPH ephemeris */
-#define SEFLG_MOSEPH    4       /* use Moshier ephemeris */
+#define SEFLG_MOSEPH    SEFLG_SWIEPH   /* the Moshier ephemeris was removed in SE3; defined only
+				  so that old programs still compile */
 
 #define SEFLG_HELCTR	8      /* heliocentric position */
 #define SEFLG_TRUEPOS	16     /* true/geometric position, not apparent position */
 #define SEFLG_J2000	32     /* no precession, i.e. give J2000 equinox */
 #define SEFLG_NONUT	64     /* no nutation, i.e. mean equinox of date */
-#define SEFLG_SPEED3	128    /* speed from 3 positions (do not use it,
+#define SEFLG_SPEED3	128    /* speed from 3 positions (do not use this,
                                 * SEFLG_SPEED is faster and more precise.) */
 #define SEFLG_SPEED	256    /* high precision speed  */
-#define SEFLG_NOGDEFL	512    /* turn off gravitational deflection */
-#define SEFLG_NOABERR	1024   /* turn off 'annual' aberration of light */
+#define SEFLG_NOGDEFL	512    /* ignore gravitational deflection */
+#define SEFLG_NOABERR	1024   /* ignore 'annual' aberration of light */
 #define SEFLG_ASTROMETRIC (SEFLG_NOABERR|SEFLG_NOGDEFL) /* astrometric position,
                                 * i.e. with light-time, but without aberration and
 			        * light deflection */
@@ -208,7 +209,7 @@ extern "C" {
                                       * calculation of Kepler elipses */
 #define SEFLG_TROPICAL	(0)          /* tropical position (default) */
 #define SEFLG_SIDEREAL	(64*1024)    /* sidereal position */
-#define SEFLG_ICRS	(128*1024)   /* ICRS (DE406 reference frame) */
+#define SEFLG_ICRS	(128*1024)   /* ICRS (DE4** reference frame), "International Celestial Reference System" */
 #define SEFLG_DPSIDEPS_1980	(256*1024) /* reproduce JPL Horizons 
                                       * 1962 - today to 0.002 arcsec. */
 #define SEFLG_JPLHOR	SEFLG_DPSIDEPS_1980
@@ -358,6 +359,7 @@ extern "C" {
                                         * test flag. It forces the usage
 					* of the old, slow calculation of
 					* risings and settings. */
+#define SE_BIT_ASTROLOGICAL_RISING (SE_BIT_DISC_CENTER | SE_BIT_NO_REFRACTION)
 #define SE_BIT_HINDU_RISING  (SE_BIT_DISC_CENTER|SE_BIT_NO_REFRACTION|SE_BIT_GEOCTR_NO_ECL_LAT)
 
 /* for swe_azalt() and swe_azalt_rev() */
@@ -374,15 +376,15 @@ extern "C" {
  * only used for experimenting with various JPL ephemeris files
  * which are available at Astrodienst's internal network
  */
-#define SE_DE_NUMBER    431
+#define SE_DE_NUMBER    441
 #define SE_FNAME_DE200  "de200.eph"
 #define SE_FNAME_DE403  "de403.eph"
 #define SE_FNAME_DE404  "de404.eph"
 #define SE_FNAME_DE405  "de405.eph"
 #define SE_FNAME_DE406  "de406.eph"
 #define SE_FNAME_DE431  "de431.eph"
-#define SE_FNAME_DFT    SE_FNAME_DE431
-#define SE_FNAME_DFT2   SE_FNAME_DE406
+#define SE_FNAME_DE441  "de441.eph"
+#define SE_FNAME_DFT    SE_FNAME_DE441  // former _DE431
 #define SE_STARFILE_OLD "fixstars.cat"
 #define SE_STARFILE     "sefstars.txt"
 #define SE_ASTNAMFILE   "seasnam.txt"
@@ -397,18 +399,11 @@ extern "C" {
  */
 
 #ifndef SE_EPHE_PATH
-#if MSDOS
+#ifdef _WIN32
 #  define SE_EPHE_PATH    "\\sweph\\ephe\\"
 #else
-# ifdef MACOS
-#  define SE_EPHE_PATH	":ephe:"
-# else
-#  define SE_EPHE_PATH    ".:/users/ephe2/:/users/ephe/"
-			/* At Astrodienst, we maintain two ephemeris areas for
-			   the thousands of asteroid files: 
-			   the short files in /users/ephe/ast*,
-			   the long file in /users/ephe2/ast*. */
-# endif
+#  define SE_EPHE_PATH    ".:/home/ephe/:ephe/"	
+    /* at Astrodienst, all ephemeris files are in /home/ephe (asteroids in /home/ephe/ast*) */
 #endif
 #endif  /* SE_EPHE_PATH */
 
@@ -453,23 +448,6 @@ extern "C" {
 #define SE_HELFLAG_AVKIND_MIN9 		(1 << 19)
 #define SE_HELFLAG_AVKIND (SE_HELFLAG_AVKIND_VR|SE_HELFLAG_AVKIND_PTO|SE_HELFLAG_AVKIND_MIN7|SE_HELFLAG_AVKIND_MIN9)
 #define TJD_INVALID		 	99999999.0
-#define SIMULATE_VICTORVB               1
-
-#if 0  // unused and redundant
-#define SE_HELIACAL_LONG_SEARCH 	128
-#define SE_HELIACAL_HIGH_PRECISION 	256
-#define SE_HELIACAL_OPTICAL_PARAMS	512
-#define SE_HELIACAL_NO_DETAILS		1024
-#define SE_HELIACAL_SEARCH_1_PERIOD	(1 << 11)  /*  2048 */
-#define SE_HELIACAL_VISLIM_DARK		(1 << 12)  /*  4096 */
-#define SE_HELIACAL_VISLIM_NOMOON	(1 << 13)  /*  8192 */
-#define SE_HELIACAL_VISLIM_PHOTOPIC	(1 << 14)  /* 16384 */
-#define SE_HELIACAL_AVKIND_VR 		(1 << 15)  /* 32768 */
-#define SE_HELIACAL_AVKIND_PTO 		(1 << 16)
-#define SE_HELIACAL_AVKIND_MIN7 		(1 << 17)
-#define SE_HELIACAL_AVKIND_MIN9 		(1 << 18)
-#define SE_HELIACAL_AVKIND (SE_HELFLAG_AVKIND_VR|SE_HELFLAG_AVKIND_PTO|SE_HELFLAG_AVKIND_MIN7|SE_HELFLAG_AVKIND_MIN9)
-#endif
 
 #define SE_PHOTOPIC_FLAG		0
 #define SE_SCOTOPIC_FLAG		1
@@ -478,7 +456,7 @@ extern "C" {
 /* for swe_set_tid_acc() and ephemeris-dependent delta t:
  * intrinsic tidal acceleration in the mean motion of the moon,
  * not given in the parameters list of the ephemeris files but computed
- * by Chapront/Chapront-Touzé/Francou A&A 387 (2002), p. 705.
+ * by Chapront/Chapront-Touze/Francou A&A 387 (2002), p. 705.
  */
 #define SE_TIDAL_DE200          (-23.8946)
 #define SE_TIDAL_DE403          (-25.580)  /* was (-25.8) until V. 1.76.2 */
@@ -488,13 +466,13 @@ extern "C" {
 #define SE_TIDAL_DE421          (-25.85)   /* JPL Interoffice Memorandum 14-mar-2008 on DE421 Lunar Orbit */
 #define SE_TIDAL_DE422          (-25.85)   /* JPL Interoffice Memorandum 14-mar-2008 on DE421 (sic!) Lunar Orbit */
 #define SE_TIDAL_DE430          (-25.82)   /* JPL Interoffice Memorandum 9-jul-2013 on DE430 Lunar Orbit */
-#define SE_TIDAL_DE431          (-25.80)   /* IPN Progress Report 42-196 • February 15, 2014, p. 15; was (-25.82) in V. 2.00.00 */
-#define SE_TIDAL_DE441          (-25.936)   /* unpublished value, from email by Jon Giorgini to DK on 11 Apr 2021 */
+#define SE_TIDAL_DE431          (-25.80)   /* IPN Progress Report 42-196 - February 15, 2014, p. 15; was (-25.82) in V. 2.00.00 */
+#define SE_TIDAL_DE441          (-25.936)   /* from an email by Jon Giorgini to DK on 11 Apr 2021 */
 #define SE_TIDAL_26             (-26.0)
 #define SE_TIDAL_STEPHENSON_2016             (-25.85)
-#define SE_TIDAL_DEFAULT        SE_TIDAL_DE431
+#define SE_TIDAL_STEPHENSON_2020             (-25.82) /* mail from Jon Giorgini to DK on 8-Oct-2026 (DE430) */
+#define SE_TIDAL_DEFAULT        SE_TIDAL_DE441
 #define SE_TIDAL_AUTOMATIC             999999
-#define SE_TIDAL_MOSEPH                SE_TIDAL_DE404
 #define SE_TIDAL_SWIEPH                SE_TIDAL_DEFAULT
 #define SE_TIDAL_JPLEPH                SE_TIDAL_DEFAULT
 
@@ -512,7 +490,7 @@ extern "C" {
 #define NSE_MODELS              8
 
 /* precession models */
-#define SEMOD_NPREC		11
+#define SEMOD_NPREC		12
 #define SEMOD_PREC_IAU_1976      1
 #define SEMOD_PREC_LASKAR_1986   2
 #define SEMOD_PREC_WILL_EPS_LASK 3
@@ -524,12 +502,13 @@ extern "C" {
 #define SEMOD_PREC_VONDRAK_2011  9
 #define SEMOD_PREC_OWEN_1990     10
 #define SEMOD_PREC_NEWCOMB       11
-#define SEMOD_PREC_DEFAULT       SEMOD_PREC_VONDRAK_2011
+#define SEMOD_PREC_VONDRAK_OWEN  12
+#define SEMOD_PREC_DEFAULT       SEMOD_PREC_VONDRAK_OWEN
 /* SE versions before 1.70 used IAU 1976 precession for 
  * a limited time range of 2 centuries in combination with 
  * the long-term precession Simon 1994.
  */
-#define SEMOD_PREC_DEFAULT_SHORT SEMOD_PREC_VONDRAK_2011
+#define SEMOD_PREC_DEFAULT_SHORT SEMOD_PREC_VONDRAK_OWEN
 
 /* nutation models */
 #define SEMOD_NNUT		5
@@ -596,77 +575,42 @@ extern "C" {
  * (within a few mas) between 1962 and current years. Ecl. longitude 
  * will be good, latitude bad. 
  *
- * With SEMOD_JPLHORA_3 works like SEMOD_JPLHORA_3 after 1962, but like
+ * With SEMOD_JPLHORA_3 works like SEMOD_JPLHORA_1 after 1962, but like
  * SEFLG_JPLHOR before that. This allows EXTREMELY good agreement with JPL 
  * Horizons over its whole time range.
  */
 
-#define SEMOD_NDELTAT		5
+#define SEMOD_NDELTAT		6
 #define SEMOD_DELTAT_STEPHENSON_MORRISON_1984   1
 #define SEMOD_DELTAT_STEPHENSON_1997   2
 #define SEMOD_DELTAT_STEPHENSON_MORRISON_2004   3
 #define SEMOD_DELTAT_ESPENAK_MEEUS_2006   4
 #define SEMOD_DELTAT_STEPHENSON_ETC_2016   5
-//#define SEMOD_DELTAT_DEFAULT   SEMOD_DELTAT_ESPENAK_MEEUS_2006
-#define SEMOD_DELTAT_DEFAULT   SEMOD_DELTAT_STEPHENSON_ETC_2016
+#define SEMOD_DELTAT_STEPHENSON_ETC_2020   6
+#define SEMOD_DELTAT_DEFAULT   SEMOD_DELTAT_STEPHENSON_ETC_2020
 
 /**************************************************************
- * here follow some ugly definitions which are only required
- * if SwissEphemeris is compiled on Windows, either to use a DLL
- * or to create a DLL.
- * Unix users can savely ignore his section
- * and skip to the export function decarations below.
+ * Windows: definitions to create the DLL (MAKE_DLL) or to use it (USE_DLL).
+ * On other systems CALL_CONV and EXP32 are empty.
  ************************************************************/
-#if defined(MAKE_DLL) || defined(USE_DLL) || defined(_WINDOWS)
+#ifdef _WIN32
 #  include <windows.h>
-extern HANDLE dllhandle;        // set by swedllst::DllMain, 
-				// defined in sweph.c
-				// used by GetModuleFilename in sweph.c
 #endif
 
 #ifdef USE_DLL
 #  include "swedll.h"
 #endif
 
-#if defined(DOS32) || !MSDOS || defined(WIN32)
-			/* use compiler switch to define DOS32 */
-#  define MALLOC malloc  
-#  define CALLOC calloc  
-#  define FREE free  
-#else
-#  ifdef __BORLANDC__
-#    include <alloc.h>
-#    define MALLOC farmalloc  
-#    define CALLOC farcalloc  
-#    define FREE farfree  
-#  else
-#    define MALLOC _fmalloc
-#    define CALLOC _fcalloc
-#    define FREE _ffree
-#  endif
-#endif
 
-/* DLL defines
-  Define UNDECO_DLL for un-decorated dll
-  verify compiler option __cdecl for un-decorated and __stdcall for decorated */
-/*#define UNDECO_DLL*/
+/* calling convention of the DLL: __stdcall (decorated names in the 32-bit DLL,
+   e.g. _swe_calc@24; required by VBA) */
 #ifdef MAKE_DLL
-  #if defined (PASCAL) || defined(__stdcall)
-   #if defined UNDECO_DLL
-    #define CALL_CONV __cdecl
-   #else
-    #define CALL_CONV __stdcall
-   #endif 
-  #else
-    #define CALL_CONV 
-  #endif
-  /* To export symbols in the new DLL model of Win32, Microsoft 
-     recommends the following approach */ 
-  #define EXP32  __declspec( dllexport )
-#else 
-  #define CALL_CONV 
-  #define EXP32 
-#endif  
+# define CALL_CONV __stdcall
+# define EXP32  __declspec( dllexport )
+#else
+# define CALL_CONV
+# define EXP32
+#endif
 
 
 #ifndef _SWEDLL_H
@@ -696,6 +640,7 @@ ext_def(void) swe_get_astro_models(char *samod, char *sdet, int32 iflag);
  ****************************/
 
 ext_def(char *) swe_version(char *);
+ext_def( int32 ) swe_get_denum(void);
 ext_def(char *) swe_get_library_path(char *);
 
 /* planets, moon, nodes etc. */
@@ -709,14 +654,14 @@ ext_def(int32) swe_calc_ut(double tjd_ut, int32 ipl, int32 iflag,
 
 ext_def(int32) swe_calc_pctr(double tjd, int32 ipl, int32 iplctr, int32 iflag, double *xxret, char *serr);
 
-ext_def(double) swe_solcross(double x2cross, double jd_et, int flag, char *serr);
-ext_def(double) swe_solcross_ut(double x2cross, double jd_ut, int flag, char *serr);
-ext_def(double) swe_mooncross(double x2cross, double jd_et, int flag, char *serr);
-ext_def(double) swe_mooncross_ut(double x2cross, double jd_ut, int flag, char *serr);
-ext_def(double) swe_mooncross_node(double jd_et, int flag, double *xlon, double *xlat, char *serr);
-ext_def(double) swe_mooncross_node_ut(double jd_ut, int flag, double *xlon, double *xlat, char *serr);
-ext_def(int32) swe_helio_cross(int ipl, double x2cross, double jd_et, int iflag, int dir, double *jd_cross, char *serr);
-ext_def(int32) swe_helio_cross_ut(int ipl, double x2cross, double jd_ut, int iflag, int dir, double *jd_cross, char *serr);
+ext_def(double) swe_solcross(double x2cross, double jd_et, int32 flag, char *serr);
+ext_def(double) swe_solcross_ut(double x2cross, double jd_ut, int32 flag, char *serr);
+ext_def(double) swe_mooncross(double x2cross, double jd_et, int32 flag, char *serr);
+ext_def(double) swe_mooncross_ut(double x2cross, double jd_ut, int32 flag, char *serr);
+ext_def(double) swe_mooncross_node(double jd_et, int32 flag, double *xlon, double *xlat, char *serr);
+ext_def(double) swe_mooncross_node_ut(double jd_ut, int32 flag, double *xlon, double *xlat, char *serr);
+ext_def(int32) swe_helio_cross(int32 ipl, double x2cross, double jd_et, int32 iflag, int32 dir, double *jd_cross, char *serr);
+ext_def(int32) swe_helio_cross_ut(int32 ipl, double x2cross, double jd_ut, int32 iflag, int32 dir, double *jd_cross, char *serr);
 
 /* fixed stars */
 ext_def( int32 ) swe_fixstar(
@@ -743,10 +688,10 @@ ext_def(int32) swe_fixstar2_mag(char *star, double *mag, char *serr);
 ext_def( void ) swe_close(void);
 
 /* set directory path of ephemeris files */
-ext_def( void ) swe_set_ephe_path(char *path);
+ext_def( void ) swe_set_ephe_path(const char *path);
 
 /* set file name of JPL file */
-ext_def( void ) swe_set_jpl_file(char *fname);
+ext_def( void ) swe_set_jpl_file(const char *fname);
 
 /* get planet name */
 ext_def( char *) swe_get_planet_name(int ipl, char *spname);
@@ -837,7 +782,7 @@ ext_def( int ) swe_houses_armc_ex2(
 ext_def(double) swe_house_pos(
 	double armc, double geolat, double eps, int hsys, double *xpin, char *serr);
 
-ext_def(char *) swe_house_name(int hsys);
+ext_def(const char *) swe_house_name(int hsys);
 
 
 

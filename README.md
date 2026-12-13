@@ -1,6 +1,10 @@
 # SwissEph Perl module
 
-version 2.10.03
+version 3.00.01, for Swiss Ephemeris 3.00.01
+
+The module gives access to all functions and constants of the Swiss Ephemeris
+C library that are exported in swephexp.h. Its version number is the same as
+the version of the Swiss Ephemeris for which it was made.
 
 ## Introduction
 
@@ -36,34 +40,39 @@ $VAR2 = {
   'retval' => 256,
   'xx' =>
   [
-    '135.282856317952',
-    '0.000158106543899277',
-    '1.01411395214231',
-    '0.958716911125739',
-    '3.00874355692282e-05',
-    '-0.000151345208862028'
+    '135.282856028561',
+    '0.000158175736835243',
+    '1.0141139491438',
+    '0.958716911785778',
+    '1.76066527635677e-05',
+    '-0.000151344472133762'
   ]
 };
 
 ```
 
-You can do without swe_set_ephepath, and ignore the error message returned.
+Swiss Ephemeris 3 contains a built-in ephemeris for 1200 CE - 2400 CE, so this example
+works without any ephemeris files. For other dates, the files sepl*.se3 are needed
+(https://github.com/aloistr/swisseph3/tree/main/ephe); tell the module where they are
+with swe_set_ephe_path().
 
 
 ## Installation
 
 ### On Linux, with dynamical library libswe.so
 
-The default iinstallation expects a dynamical library libswe.so to be installed,
-which has to be at leastof the same release version as the Perl module.
+The default installation expects a dynamical library libswe.so to be installed,
+which has to be of the same release version as the Perl module (3.00.01).
 
-You should download the source code from its Github repo https://github.com/aloistr/swisseph
-or from the download directory  https://www.astro.com/ftp/swisseph/
-Download  swe_unix_src_2.10.tar.gz or whatever the latest version is, or the one you want to use.
+Download the source code of Swiss Ephemeris 3 from its Github repo
+https://github.com/aloistr/swisseph3
 
-There will be a src directory in the unpacked files. Go there and run
-  make libswe.so
-to build the shared library.  Copy this file to /usr/local/lib64/swe 
+In its main directory, run
+  make libswe
+to build the shared library libswe.so.3.00.01 (its soname is libswe.so.1).
+Copy this file to /usr/local/lib64/swe and create the symbolic link
+libswe.so -> libswe.so.3.00.01 there, which the linker needs for -lswe.
+Makefile.PL searches -lswe in /usr/local/lib64/swe and /usr/local/lib64.
 
 Usually, this will also require that you create a file (as root)
   /etc/ld.so.conf.d/swisseph.conf
@@ -87,7 +96,7 @@ make install	(requires root)
 There exists the option to link statically with the library libswe.a wich you
 build on your system. Proceed as above regarding downloading and compiling Swiss Ephemeris source code.
 
-Instead of 'make libswe.so' say 'make libswe.a'
+Instead of 'make libswe' say 'make libswe.a'
 
 Now you need to know the full path to the built library libswe.a, for example /home/myself/sweph/src/libswe.a
 
@@ -106,9 +115,9 @@ make install	(requires root)
 Before installing this module, you have to install the following things
 on your computer:
 
-- the Swiss Ephemeris DLL swedll32.dll. If haven't done this yet,
-  download the Swiss Ephemeris from the download area at 
-  https://github.com/aloistr/swisseph/tree/master/windows file sweph.zip and unpack it.
+- the Swiss Ephemeris DLL swedll64.dll (64 bit) or swedll32.dll (32 bit) with its
+  import library swedll64.lib or swedll32.lib, from
+  https://github.com/aloistr/swisseph3/tree/main/windows
 
 - Visual C++ Express Edition, which can be downloaded for free from the
   http://www.microsoft.com/express/download/.
