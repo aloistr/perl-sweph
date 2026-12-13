@@ -1,0 +1,101 @@
+# Project perl-sweph
+
+Perl XS binding (module `SwissEph`) for the Swiss Ephemeris C library.
+
+- GitHub: https://github.com/aloistr/perl-sweph (remote `origin`, branch `master`)
+- Local repo: /home/astro/perl-sweph
+- Start Claude here with: `cl /home/astro/perl-sweph` (tmux session "perl-sweph")
+
+## Files (tracked in git)
+
+- `SwissEph.xs` - XS glue to the C library
+- `lib/SwissEph.pm` - Perl module, `$VERSION` (line 63) and the POD documentation
+- `t/SwissEph.t`, `t/fixstar.t` - tests (`t/SwissEph.pm` is a symlink to `../lib/SwissEph.pm`)
+- `docs/perl-sweph.htm` - generated with `pod2html lib/SwissEph.pm > docs/perl-sweph.htm`
+  (`docs/index.html` is a symlink to it)
+- `swephexp.h`, `sweodef.h` - copies of the Swiss Ephemeris headers; `ppport.h`
+- `Makefile.PL`, `MANIFEST`, `Changes`, `README.md`, `LICENSE`
+- No tarball in the repo (removed 2026-12-13): GitHub generates it from the release tag,
+  https://github.com/aloistr/perl-sweph/archive/refs/tags/vX.YY.ZZ.tar.gz. For a new version:
+  tag vX.YY.ZZ, push the tag, `gh release create`, update the link in README.md.
+  `make dist` still works locally (perl_sweph.tar.gz is in .gitignore).
+
+Untracked, in .gitignore: build products (Makefile, SwissEph.c/.o/.bs, blib/, MYMETA.*),
+`sweph/ephe/` (test ephemeris files), `mk_so_wwx` (copies installed module to wwx and wwu),
+`fix_selinux` (old, paths from perl 5.8.8).
+
+## Build and test
+
+Default build links dynamically against libswe.so:
+
+    perl Makefile.PL
+    make
+    make test
+
+Static link against libswe.a (comment in Makefile.PL):
+
+    perl Makefile.PL LIBS='' MYEXTLIB='/home/swehome/libswe.a'
+
+Makefile.PL searches -lswe in /usr/local/lib64/swe and /usr/local/lib64. On as80 only
+/usr/local/lib64 exists: libswe.so and libswe.so.1 -> libswe.so.3.00.01.
+
+## Swiss Ephemeris source
+
+The C library source is /home/swe3home (GitHub aloistr/swisseph3); headers
+swephexp.h and sweodef.h are copied from there. Documentation:
+/home/swe3home/doc/swephprg3.md (release notes chapter 29).
+
+## Constants
+
+The `use constant` block in lib/SwissEph.pm is generated from swephexp.h (all SE*
+defines, plus TJD_INVALID and NSE_MODELS) and checked against the values printed
+by a C program compiled with the header. After a header update, regenerate it and
+re-check; keep the compatibility aliases at the end of the block.
+
+## Line endings
+
+lib/SwissEph.pm has CRLF line endings (also in git); keep them. All other files LF.
+
+## State 2026-12-13 13:13
+
+- Module 3.01.00 for SE 3.01.00 (header only: constants and swe_X unchanged, swe_ctx_X
+  not wrapped), commit bebf24a, tag and release v3.01.00. Installed on as80, wwx, wwu;
+  util.pm touched on all three and in the six vhosts of as80.
+- libswe.so.1: 3.01.00 on as80, wwx and wwu (wwu switched 13:16, older libs kept). 3.00.01 module files kept in aside/ (as80) and ~/aside_swisseph/ (wwx, wwu).
+- Main use of the module is in-house; very few external users (Alois 2026-12-13).
+
+- swetest link bug (slon/slat too small) fixed in se3work 95af97f, /ulb/swetest rebuilt
+  13:36; everything else about swetest, swe3home and the eclipse lists in /wwd/swisseph
+  is done by project swisseph (note aside/note_to_swisseph_20261213.txt).
+
+## History of the 3.00.01 update (2026-12-13)
+
+- Repo: module version 3.00.01 for SE 3.00.01, make test: 355 tests pass (uncommitted).
+- Installed on as80 2026-12-13 with `make install` (no root needed: all install
+  dirs are writable by alois): /usr/local/lib64/perl5/5.32/SwissEph.pm,
+  .../auto/SwissEph/SwissEph.so, /usr/local/share/man/man3/SwissEph.3pm.
+- Old 2.10.03 files (and .packlist) kept in aside/ (git-ignored); to go back, cp them over
+  the installed files.
+- Test: full adbxp export (adbxp -xp -o, as mk_adbxp -all) with 2.10.03 and 3.00.01 gave
+  identical output except the order of some category lines (from the database).
+- Committed and pushed 2026-12-13: aa9a92f (CLAUDE.md is not committed: public repo).
+- Installed on wwx 2026-12-13 12:06 (scp to *.new, then mv over the old file; same paths,
+  same perl 5.32.1 and libswe 3.00.01 as as80). Old 2.10.03 files on wwx in ~/aside_swisseph/.
+  Man page on wwx not updated (/usr/local/share/man/man3/SwissEph.3pm is owned by root).
+- wwu 2026-12-13: libswe.so.1 and libswe.so switched from 2.10.03 to 3.00.01 (12:13; the
+  2.10.03 file is kept); the 51 sepl*.se3 files copied to wwu:/home/ephe (`make wwu` in
+  /home/ephe now copies s*se1 s*se3 too; finished 12:53, rsync dry run afterwards: no
+  differences, 921884 asteroid files on both). 21 old seas*/seasm*.se1 that existed
+  only on wwu moved to wwu:/var/tmp/claude_trash/ephe_seas/. /usr/local/lib64/perl5 on wwu chowned to
+  alois:soft by Alois; module 3.00.01 installed 12:36, old files in wwu:~/aside_swisseph/.
+- Permissions (2026-12-13): on as80, wwx and wwu /usr/local/lib64/perl5 is owned by
+  alois:soft and /usr/local/share/man/man3 is root:soft, group-writable: module and man
+  page updates need no sudo on any of the three hosts.
+- FastCGI: util.pm check_exit skips files under /usr/, so a new SwissEph.pm does not restart
+  the processes; touch /www/atl/c/util.pm instead (done on as80, wwx, wwu 2026-12-13).
+- mk_so_wwx uses old paths without 5.32/ and is not usable as is.
+
+## License
+
+Derived from the Astrodienst Swiss Ephemeris; Astrodienst dual licensing (AGPL or
+professional license) applies. Never relicense under MIT or similar.
