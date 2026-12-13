@@ -59,6 +59,16 @@ with swe_set_ephe_path().
 
 ## Installation
 
+### Download
+
+Clone the repository, or download the source of a release as a tarball,
+which GitHub generates from the release tag, e.g. for version 3.00.01:
+
+https://github.com/aloistr/perl-sweph/archive/refs/tags/v3.00.01.tar.gz
+
+It unpacks into the directory perl-sweph-3.00.01. All releases:
+https://github.com/aloistr/perl-sweph/releases
+
 ### On Linux, with dynamical library libswe.so
 
 The default installation expects a dynamical library libswe.so to be installed,
