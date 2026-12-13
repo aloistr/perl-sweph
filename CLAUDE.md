@@ -56,15 +56,22 @@ re-check; keep the compatibility aliases at the end of the block.
 
 lib/SwissEph.pm has CRLF line endings (also in git); keep them. All other files LF.
 
-## State 2026-12-13 13:13
+## State 2026-12-13 14:10
 
 - Module 3.01.00 for SE 3.01.00 (header only: constants and swe_X unchanged, swe_ctx_X
   not wrapped), commit bebf24a, tag and release v3.01.00. Installed on as80, wwx, wwu;
   util.pm touched on all three and in the six vhosts of as80.
-- Old module backups (2.10.03, 3.00.01) deleted 2026-12-13 (moved to /var/tmp/claude_trash
-  on as80, wwx, wwu); going back means rebuilding from the git tags.
-- libswe.so.1: 3.01.00 on as80, wwx and wwu (wwu switched 13:16, older libs kept). 3.00.01 module files kept in aside/ (as80) and ~/aside_swisseph/ (wwx, wwu).
+- Old module backups (2.10.03, 3.00.01) deleted 2026-12-13 (aside/ on as80,
+  ~/aside_swisseph/ on wwx and wwu; the trash was emptied afterwards); going back means
+  rebuilding from the git tags.
+- libswe.so.1: 3.01.00 on as80, wwx and wwu (wwu switched 13:16, older libs kept).
 - Main use of the module is in-house; very few external users (Alois 2026-12-13).
+- Dead links removed 2026-12-13: astrotexte.ch (domain for sale) from README, POD and
+  docs; astro.com/ftp/swisseph/src/ (now only a notice pointing to GitHub) from README.
+  Commits c4ff50a, 151447c, 9b260f5. The new SwissEph.pm (POD only) and man page were
+  installed on as80, wwx, wwu at 14:03; util.pm not touched (no code change).
+- Announcement mailed to swisseph@groups.io by Alois 2026-12-13 (text in
+  aside/mail_swisseph_list_20261213.txt).
 
 - swetest link bug (slon/slat too small) fixed in se3work 95af97f, /ulb/swetest rebuilt
   13:36; everything else about swetest, swe3home and the eclipse lists in /wwd/swisseph
