@@ -161,7 +161,7 @@ replaced with the AGPL license, as one of the options in Astrodienst's dual lice
 The SwissEph perl module is based on earlier work up to 2008 by Rüdiger Plantiko.
 
 Dieter Koch at Astrodienst took over in 2008 and maintained the module for Astrodienst's internal use,
-until 2020. It was made available for download since 2009, in https://www.astro.com/ftp/swisseph/src/
+until 2020. From 2009 on it was available for download from the Astrodienst FTP server.
 
 In July 2021, the module was migrated to Github by Alois Treindl, and it is now maintained on GitHub.
 
