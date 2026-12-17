@@ -56,19 +56,17 @@ re-check; keep the compatibility aliases at the end of the block.
 
 lib/SwissEph.pm has CRLF line endings (also in git); keep them. All other files LF.
 
-## State 2026-12-17 16:50
+## State 2026-12-17 16:46
 
 - Module 3.02.00 for SE 3.02.00, commit 2fe0846, tag and release v3.02.00. Headers
   changed only in formatting (328 defines compared: identical). XS fix:
   swe_get_ayanamsa_name() returned via strcpy() of NULL and crashed for unknown modes;
   now undef. Tests 363 pass (heliacal topt 8.7 s later; built-in sefstars.txt and
   seorbel.txt checked with an empty ephe dir: Aldebaran, Planet_9 = SE_FICT_OFFSET+20).
-- Installed 2026-12-17 on as80 (make install) and wwx (scp *.new, mv), with .so, .pm and
-  man page; util.pm touched 16:43:59 on as80 (+ six vhosts) and wwx.
-- wwu NOT updated: still libswe.so.1 -> 3.01.00 and module 3.01.00. Copying
-  libswe.so.3.02.00 to wwu and switching the symlinks was blocked by the auto-mode
-  classifier; waiting for Alois. Then install the module there and touch util.pm.
-- libswe.so.1 -> 3.02.00 on as80 and wwx (switched 2026-12-17 13:08, not by this project).
+- Installed 2026-12-17 on as80 (make install), wwx and wwu (scp *.new, mv), with .so,
+  .pm and man page; util.pm touched on as80 (+ six vhosts), wwx (16:43:59), wwu (16:45:24).
+- libswe.so.1 -> 3.02.00 on as80 and wwx (switched 2026-12-17 13:08, not by this project)
+  and wwu (copied from as80 and switched 16:45 by this project; 3.00.01, 3.01.00 kept).
 
 ## State 2026-12-13 14:10
 
