@@ -56,7 +56,7 @@ re-check; keep the compatibility aliases at the end of the block.
 
 lib/SwissEph.pm has CRLF line endings (also in git); keep them. All other files LF.
 
-## State 2026-12-17 16:46
+## State 2026-12-17 16:50
 
 - Module 3.02.00 for SE 3.02.00, commit 2fe0846, tag and release v3.02.00. Headers
   changed only in formatting (328 defines compared: identical). XS fix:
@@ -67,6 +67,7 @@ lib/SwissEph.pm has CRLF line endings (also in git); keep them. All other files 
   .pm and man page; util.pm touched on as80 (+ six vhosts), wwx (16:43:59), wwu (16:45:24).
 - libswe.so.1 -> 3.02.00 on as80 and wwx (switched 2026-12-17 13:08, not by this project)
   and wwu (copied from as80 and switched 16:45 by this project; 3.00.01, 3.01.00 kept).
+- No mail to swisseph@groups.io for 3.02.00 (Alois: nobody else uses perl-sweph).
 
 ## State 2026-12-13 14:10
 
