@@ -102,3 +102,17 @@ Updated on 13 Dec 2026, Swiss Ephemeris 3.01.00, module version 3.01.00:
   swephprg3): the eclipse, occultation, rise and set, Gauquelin sector and
   heliacal functions no longer change the geographic position set with
   swe_set_topo(); programs that relied on this must call swe_set_topo().
+
+Updated on 17 Dec 2026, Swiss Ephemeris 3.02.00, module version 3.02.00:
+- swephexp.h and sweodef.h from Swiss Ephemeris 3.02.00 (only formatting
+  changed; the constants and the functions swe_X() are unchanged). The
+  module needs libswe 3.02.00 (binary compatible with 3.01).
+- bug fix: swe_get_ayanamsa_name() crashed (segmentation fault) for an
+  unknown mode (negative or past the table); it now returns undef.
+- The fixed stars (sefstars.txt) and the fictitious bodies (seorbel.txt)
+  are built into the library; the files are needed only to change data.
+- Changed results of the library (release notes, chapter 28.3 of
+  swephprg3), e.g. heliacal events: the optimum time of the test event
+  (Venus 2009) is 8.7 s later.
+- tests: built-in stars and Planet_9 without data files; ayanamsa name of
+  an unknown mode.

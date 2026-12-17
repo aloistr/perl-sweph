@@ -1609,11 +1609,14 @@ OUTPUT:
 SV*
 swe_get_ayanamsa_name(isidmode) 
   int isidmode
-CODE:  
-  char aynam[255];
-  RETVAL = newSVpvn("", 255);
-  strcpy(aynam, swe_get_ayanamsa_name(isidmode));
-  sv_setpvn(RETVAL, aynam, strlen(aynam)); 
+CODE:
+  const char *aynam;
+  /* the library returns NULL for an unknown mode (negative or past the table): undef */
+  aynam = swe_get_ayanamsa_name(isidmode);
+  if (aynam == NULL)
+    RETVAL = newSV(0);
+  else
+    RETVAL = newSVpv(aynam, 0);
 OUTPUT:
   RETVAL
 

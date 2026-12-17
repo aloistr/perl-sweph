@@ -18,7 +18,7 @@
   Authors: Dieter Koch and Alois Treindl, Astrodienst Zurich
 
 ************************************************************/
-/* Copyright (C) 1997 - 2021 Astrodienst AG, Switzerland.  All rights reserved.
+/* Copyright (C) 1997 - 2026 Astrodienst AG, Switzerland.  All rights reserved.
 
   License conditions
   ------------------
@@ -90,8 +90,8 @@ extern "C" {
 #define SE_AUNIT_TO_PARSEC    (1.0/206264.8062471) 
 
 /* values for gregflag in swe_julday() and swe_revjul() */
-# define SE_JUL_CAL	0
-# define SE_GREG_CAL	1
+#define SE_JUL_CAL	0
+#define SE_GREG_CAL	1
 
 /*
  * planet numbers for the ipl parameter in swe_calc()
@@ -399,24 +399,24 @@ extern "C" {
  */
 
 #ifndef SE_EPHE_PATH
-#ifdef _WIN32
-#  define SE_EPHE_PATH    "\\sweph\\ephe\\"
-#else
-#  define SE_EPHE_PATH    ".:/home/ephe/:ephe/"	
+#  ifdef _WIN32
+#    define SE_EPHE_PATH    "\\sweph\\ephe\\"
+#  else
+#    define SE_EPHE_PATH    ".:/home/ephe/:ephe/"	
     /* at Astrodienst, all ephemeris files are in /home/ephe (asteroids in /home/ephe/ast*) */
-#endif
+#  endif
 #endif  /* SE_EPHE_PATH */
 
 /* defines for function swe_split_deg() (in swephlib.c) */
-# define SE_SPLIT_DEG_ROUND_SEC    1
-# define SE_SPLIT_DEG_ROUND_MIN    2
-# define SE_SPLIT_DEG_ROUND_DEG    4
-# define SE_SPLIT_DEG_ZODIACAL     8
-# define SE_SPLIT_DEG_NAKSHATRA 1024
-# define SE_SPLIT_DEG_KEEP_SIGN   16	/* don't round to next sign, 
+#define SE_SPLIT_DEG_ROUND_SEC    1
+#define SE_SPLIT_DEG_ROUND_MIN    2
+#define SE_SPLIT_DEG_ROUND_DEG    4
+#define SE_SPLIT_DEG_ZODIACAL     8
+#define SE_SPLIT_DEG_NAKSHATRA 1024
+#define SE_SPLIT_DEG_KEEP_SIGN   16	/* don't round to next sign, 
 					 * e.g. 29.9999999 will be rounded
 					 * to 29d59'59" (or 29d59' or 29d) */
-# define SE_SPLIT_DEG_KEEP_DEG    32	/* don't round to next degree
+#define SE_SPLIT_DEG_KEEP_DEG    32	/* don't round to next degree
 					 * e.g. 13.9999999 will be rounded
 					 * to 13d59'59" (or 13d59' or 13d) */
 
@@ -616,11 +616,11 @@ typedef struct swe_data swe_ctx;
 /* calling convention of the DLL: __stdcall (decorated names in the 32-bit DLL,
    e.g. _swe_calc@24; required by VBA) */
 #ifdef MAKE_DLL
-# define CALL_CONV __stdcall
-# define EXP32  __declspec( dllexport )
+#  define CALL_CONV __stdcall
+#  define EXP32  __declspec( dllexport )
 #else
-# define CALL_CONV
-# define EXP32
+#  define CALL_CONV
+#  define EXP32
 #endif
 
 

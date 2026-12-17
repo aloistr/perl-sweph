@@ -1,6 +1,6 @@
 # SwissEph Perl module
 
-version 3.01.00, for Swiss Ephemeris 3.01.00
+version 3.02.00, for Swiss Ephemeris 3.02.00
 
 The module gives access to all functions and constants of the Swiss Ephemeris
 C library that are exported in swephexp.h. Its version number is the same as
@@ -56,32 +56,38 @@ works without any ephemeris files. For other dates, the files sepl*.se3 are need
 (https://github.com/aloistr/swisseph3/tree/main/ephe); tell the module where they are
 with swe_set_ephe_path().
 
+Since Swiss Ephemeris 3.02.00 the fixed stars (sefstars.txt) and the fictitious
+bodies (seorbel.txt) are also built into the library, so swe_fixstar2() and e.g.
+Planet_9 work without these files. A copy in the ephemeris path is needed only to
+change or add data; it has priority over the built-in data
+(https://github.com/aloistr/swisseph3/tree/main/ephe/optional).
+
 
 ## Installation
 
 ### Download
 
 Clone the repository, or download the source of a release as a tarball,
-which GitHub generates from the release tag, e.g. for version 3.01.00:
+which GitHub generates from the release tag, e.g. for version 3.02.00:
 
-https://github.com/aloistr/perl-sweph/archive/refs/tags/v3.01.00.tar.gz
+https://github.com/aloistr/perl-sweph/archive/refs/tags/v3.02.00.tar.gz
 
-It unpacks into the directory perl-sweph-3.01.00. All releases:
+It unpacks into the directory perl-sweph-3.02.00. All releases:
 https://github.com/aloistr/perl-sweph/releases
 
 ### On Linux, with dynamical library libswe.so
 
 The default installation expects a dynamical library libswe.so to be installed,
-which has to be of the same release version as the Perl module (3.01.00).
+which has to be of the same release version as the Perl module (3.02.00).
 
 Download the source code of Swiss Ephemeris 3 from its Github repo
 https://github.com/aloistr/swisseph3
 
 In its main directory, run
   make libswe
-to build the shared library libswe.so.3.01.00 (its soname is libswe.so.1).
+to build the shared library libswe.so.3.02.00 (its soname is libswe.so.1).
 Copy this file to /usr/local/lib64/swe and create the symbolic link
-libswe.so -> libswe.so.3.01.00 there, which the linker needs for -lswe.
+libswe.so -> libswe.so.3.02.00 there, which the linker needs for -lswe.
 Makefile.PL searches -lswe in /usr/local/lib64/swe and /usr/local/lib64.
 
 Usually, this will also require that you create a file (as root)

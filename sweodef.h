@@ -12,7 +12,7 @@
 
 ************************************************************/
 
-/* Copyright (C) 1997 - 2021 Astrodienst AG, Switzerland.  All rights reserved.
+/* Copyright (C) 1997 - 2026 Astrodienst AG, Switzerland.  All rights reserved.
 
   License conditions
   ------------------
@@ -71,7 +71,7 @@
 #define _SWEODEF_INCLUDED
  
 #ifdef __CYGWIN__	// following T. Mack Jan/July 2021
-# undef __GNUC__
+#  undef __GNUC__
 #endif
 
 /* thread-local storage for the static data of the library: gcc, clang:
@@ -79,21 +79,21 @@
  * Dec. 2026; before, the Windows builds had no TLS). Not used with MinGW
  * (GCC does not honour __declspec(thread)) or if TLSOFF is defined. */
 #if !defined(TLSOFF) && !defined(_WIN32)
-# define TLS	__thread
+#  define TLS	__thread
 #elif !defined(TLSOFF) && defined(_MSC_VER)
-# define TLS	__declspec(thread)
+#  define TLS	__declspec(thread)
 #else
-# define TLS
+#  define TLS
 #endif
 
 #ifdef _WIN32		
-#include <wtypes.h>
-#include <objbase.h>
-#include <wincon.h>
-#include <winbase.h>
-#include <io.h>
-#include <windows.h>
-# define sleep(x)	Sleep((x) * 1000)
+#  include <wtypes.h>
+#  include <objbase.h>
+#  include <wincon.h>
+#  include <winbase.h>
+#  include <io.h>
+#  include <windows.h>
+#  define sleep(x)	Sleep((x) * 1000)
 #endif
 
 #include <math.h>
@@ -101,7 +101,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #ifndef _WIN32
-# include <unistd.h>
+#  include <unistd.h>
 #endif
 
 #include <limits.h>
@@ -113,7 +113,7 @@ typedef int64_t		int64;
 typedef uint64_t	uint64;
 typedef short		int16;
 typedef int     	AS_BOOL;
-# define ABS4	abs		// abs function for int
+#define ABS4	abs		// abs function for int
 
 #ifndef TRUE 
 #  define TRUE 1
@@ -127,16 +127,16 @@ typedef int     	AS_BOOL;
 
 /* hack because UCHAR is already used by mingw gcc */
 #ifdef __GNUC__
-#ifdef _WIN32
-#define UCHAR SWE_UCHAR
-#endif
+#  ifdef _WIN32
+#    define UCHAR SWE_UCHAR
+#  endif
 #endif
 
 typedef unsigned char UCHAR;
 #define UCP	(UCHAR*)
 #define SCP	(char*)
 
-# define ODEGREE_STRING "\302\260"	/* degree sign as string, UTF-8 encoding (octal escapes) */
+#define ODEGREE_STRING "\302\260"	/* degree sign as string, UTF-8 encoding (octal escapes) */
  
 
 

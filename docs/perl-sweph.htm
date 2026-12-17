@@ -878,7 +878,8 @@
 
 <h2 id="ayanam-swe_get_ayanamsa_name-isidmode">$ayanam = swe_get_ayanamsa_name($isidmode);</h2>
 
-<pre><code>  Function returns the name of the ayanamsa.</code></pre>
+<pre><code>  Function returns the name of the ayanamsa, or undef for an unknown mode
+  (negative or not in the table; until 3.02.00 the call crashed).</code></pre>
 
 <h1 id="Crossings-of-Sun-Moon-helipcentric-planets">Crossings of Sun, Moon, helipcentric planets</h1>
 

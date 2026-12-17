@@ -60,7 +60,7 @@ use warnings;
 
 require Exporter;
 
-our $VERSION = "3.01.00";
+our $VERSION = "3.02.00";
 
 our @ISA = qw(Exporter);
 
@@ -1336,7 +1336,8 @@ Function calculates the position of a planet or asteroid, relative to a center o
 
 =head2 $ayanam = swe_get_ayanamsa_name($isidmode);
 
-  Function returns the name of the ayanamsa.
+  Function returns the name of the ayanamsa, or undef for an unknown mode
+  (negative or not in the table; until 3.02.00 the call crashed).
 
 
 =head1 Crossings of Sun, Moon, helipcentric planets 

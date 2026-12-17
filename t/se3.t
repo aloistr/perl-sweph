@@ -10,7 +10,7 @@ SwissEph::swe_set_ephe_path("");
 # versions
 #------------------------------------------------------------------------
 my $v = swe_version();
-is($v->{version_sweperl}, "3.01.00", "swe_version()->version_sweperl");
+is($v->{version_sweperl}, "3.02.00", "swe_version()->version_sweperl");
 like($v->{version_swisseph}, qr/^3\./, "swe_version()->version_swisseph is SE3");
 #------------------------------------------------------------------------
 # every exported name must be defined (an exported but undefined
@@ -91,4 +91,29 @@ like($sdet, qr/JPL eph\. 441/, "swe_get_astro_models(undef, 0) names DE441");
 swe_set_interpolate_nut(1);
 swe_set_interpolate_nut(0);
 pass("swe_set_interpolate_nut()");
+#------------------------------------------------------------------------
+# swe_get_ayanamsa_name() with an unknown mode returns undef (crashed until 3.02.00)
+#------------------------------------------------------------------------
+is(swe_get_ayanamsa_name(-1), undef, "swe_get_ayanamsa_name(-1) is undef");
+is(swe_get_ayanamsa_name(999), undef, "swe_get_ayanamsa_name(999) is undef");
+#------------------------------------------------------------------------
+# since 3.02.00 sefstars.txt and seorbel.txt are built into the library:
+# fixed stars and fictitious bodies work with an empty ephemeris directory
+#------------------------------------------------------------------------
+{
+  use File::Temp qw(tempdir);
+  my $emptydir = tempdir(CLEANUP => 1);
+  swe_close();
+  swe_set_ephe_path($emptydir);
+  my $st = swe_fixstar2("Aldebaran", 2451545.0, 0);
+  is($st->{retval}, 0, "swe_fixstar2(Aldebaran) without star file") or diag($st->{serr});
+  is(sprintf("%.4f", $st->{xx}[0]), "69.7903", "swe_fixstar2(Aldebaran)->xx[0] from built-in stars");
+  is(swe_get_current_file_data(4)->{fnam}, "sefstars.txt", "swe_get_current_file_data(4) names the built-in stars");
+  is(swe_get_planet_name(SE_FICT_OFFSET + 20), "Planet_9", "swe_get_planet_name(Planet_9) without seorbel.txt");
+  my $p9 = swe_calc(2451545.0, SE_FICT_OFFSET + 20, 0);
+  ok($p9->{retval} >= 0, "swe_calc(Planet_9) without seorbel.txt") or diag($p9->{serr});
+  is(sprintf("%.4f", $p9->{xx}[0]), "19.9886", "swe_calc(Planet_9)->xx[0] from built-in elements");
+  swe_close();
+  swe_set_ephe_path("");
+}
 done_testing();

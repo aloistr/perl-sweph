@@ -565,7 +565,7 @@ is(round_4($ref->{xaphe}->[0]), 44.9466, "swe_nod_aps(pluto)->aphelion");
 #------------------------------------------------------------------------
 
 $ref = SwissEph::swe_heliacal_ut(2454800,[8,47,400],[1000,15,15,0.17],[23,1,0,0,0,0],"venus",1,4);
-is(round_4($ref->{topt}), 2454914.7067, "swe_heliacal_ut(2008 Venus)->topt");
+is(round_4($ref->{topt}), 2454914.7068, "swe_heliacal_ut(2008 Venus)->topt (3.02.00: 9 s later, release notes 28.3 b)");
 
 #for (sort keys(%$ref)) {print STDERR "$_ = $ref->{$_}\n";}
 #print STDERR "d=".(-146780.0 - $ref->{time_equ})."\n";
