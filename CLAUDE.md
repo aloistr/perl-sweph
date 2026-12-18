@@ -83,6 +83,18 @@ Version of a release of the module alone: 3.02.00_01 (Alois 18-dec-2026).
 
 lib/SwissEph.pm has CRLF line endings (also in git); keep them. All other files LF.
 
+## State 2026-12-18 19:55
+
+- Module 3.02.00_01 (SE 3.02.00, release of the module alone), commit 225dc53, tag and
+  release v3.02.00_01: POD restructured for astro.com, tools/build-docs.sh, t/chart.t,
+  fix of the hash keys of swe_utc_time_zone() (iyear_ou ...) and dtrue (dtru). 372 tests.
+- Built from the tag into /wwd/swisseph/bindings/perl (97K, 3 files; check_backlinks:
+  0 pages without the bar); preview https://wwi.astro.ch/swisseph/bindings/perl/ .
+  Waiting for Alois's check and go for the rsync to wwx; then send se3work the index line.
+- 3.02.00_01 NOT installed on as80, wwx, wwu (they run 3.02.00; the key fix concerns
+  swe_utc_time_zone() and swe_orbit_max_min_true_distance(), not used in-house: grep of
+  /www/atl, /home/astro, /home/se3work).
+
 ## State 2026-12-17 16:50
 
 - Module 3.02.00 for SE 3.02.00, commit 2fe0846, tag and release v3.02.00. Headers
