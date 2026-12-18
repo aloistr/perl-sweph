@@ -11,3 +11,5 @@ t/SwissEph.t
 t/fixstar.t
 t/se3.t
 lib/SwissEph.pm
+t/chart.t
+tools/build-docs.sh

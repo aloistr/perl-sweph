@@ -116,3 +116,23 @@ Updated on 17 Dec 2026, Swiss Ephemeris 3.02.00, module version 3.02.00:
   (Venus 2009) is 8.7 s later.
 - tests: built-in stars and Planet_9 without data files; ayanamsa name of
   an unknown mode.
+
+Updated on 18 Dec 2026, module version 3.02.00_01 (Swiss Ephemeris 3.02.00,
+unchanged; a release of the module alone):
+- documentation restructured for https://www.astro.com/swisseph/bindings/perl/:
+  a complete chart example first (Julian day, planets, houses with
+  cusps[1..12]), the six built-in asteroids, then more (cusp numbering,
+  dates and times, ephemeris files, errors), then all other functions;
+  eclipses, stars, visibility, heliacal events, heliocentric positions and
+  house cusps with speeds last. Every function names its C function and
+  the section of swephprg3.
+- tools/build-docs.sh OUTDIR [SRCDIR]: builds the web page (pod2html) with
+  the standard bar of the Swiss Ephemeris bindings.
+- bug fix: swe_utc_time_zone() returned the keys iyear_ou, imonth_ou,
+  iday_ou, ihour_ou, imin_ou, dsec_ou instead of iyear_out ... dsec_out
+  (key lengths in hv_store() one too short); the same for dtrue of
+  swe_orbit_max_min_true_distance() (was dtru).
+- documentation fixes: swe_houses_armc() and swe_houses_armc_ex2() take
+  ($armc, $geolat, $eps, $hsys); a duplicate entry of swe_difdegn() removed.
+- tests: t/chart.t runs the two examples of the documentation and compares
+  their output; keys of swe_utc_time_zone() and dtrue.

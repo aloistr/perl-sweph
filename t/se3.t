@@ -10,7 +10,7 @@ SwissEph::swe_set_ephe_path("");
 # versions
 #------------------------------------------------------------------------
 my $v = swe_version();
-is($v->{version_sweperl}, "3.02.00", "swe_version()->version_sweperl");
+is($v->{version_sweperl}, "3.02.00_01", "swe_version()->version_sweperl");
 like($v->{version_swisseph}, qr/^3\./, "swe_version()->version_swisseph is SE3");
 #------------------------------------------------------------------------
 # every exported name must be defined (an exported but undefined
@@ -115,5 +115,15 @@ is(swe_get_ayanamsa_name(999), undef, "swe_get_ayanamsa_name(999) is undef");
   is(sprintf("%.4f", $p9->{xx}[0]), "19.9886", "swe_calc(Planet_9)->xx[0] from built-in elements");
   swe_close();
   swe_set_ephe_path("");
+}
+#------------------------------------------------------------------------
+# hash keys stored with a wrong length until 3.02.00 (iyear_ou ... dtru)
+#------------------------------------------------------------------------
+{
+  my $u = swe_utc_time_zone(2000, 1, 1, 12, 0, 0, 1);
+  is(join(",", sort keys %$u), "dsec_out,iday_out,ihour_out,imin_out,imonth_out,iyear_out", "swe_utc_time_zone() keys");
+  is("$u->{iyear_out}-$u->{imonth_out}-$u->{iday_out} $u->{ihour_out}:$u->{imin_out}:$u->{dsec_out}", "2000-1-1 11:0:0", "swe_utc_time_zone(12:00, +1) is 11:00 UTC");
+  my $d = swe_orbit_max_min_true_distance(2451545.0, SE_MARS, 0);
+  ok(exists $d->{dtrue} && $d->{dtrue} > 0, "swe_orbit_max_min_true_distance()->dtrue");
 }
 done_testing();

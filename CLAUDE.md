@@ -52,6 +52,33 @@ defines, plus TJD_INVALID and NSE_MODELS) and checked against the values printed
 by a C program compiled with the header. After a header update, regenerate it and
 re-check; keep the compatibility aliases at the end of the block.
 
+## Documentation on astro.com
+
+Documentation (brief of se3work, decisions of Alois 18-dec-2026,
+/home/se3work/doc/binding_docs_brief.md):
+API documentation on https://www.astro.com/swisseph/bindings/perl/,
+latest release only. tools/build-docs.sh (part of the release) builds it
+from the POD of lib/SwissEph.pm: one page index.htm (pod2html) with the
+standard bar. At each release, after the tag is on GitHub:
+1. with the tree exactly at the tag (never local changes):
+   tools/build-docs.sh /wwd/swisseph/bindings/perl ; check at
+   https://wwi.astro.ch/swisseph/bindings/perl/ and with
+   perl /home/se3work/doc/bindings/check_backlinks.pl /wwd/swisseph/bindings perl ;
+   Alois checks;
+2. on Alois's go: cd /wwd/swisseph/bindings;
+   rsync -av --delete perl wwx:/wwd/swisseph/bindings
+3. send se3work the line for the index page (language, package,
+   versions, date, links); se3work publishes the index.
+Rules: top address shows a page (index.htm); language visible on every
+page; link back to the overview /swisseph/bindings/ on every page; at
+most about 15 MB; content order chart - built-in asteroids - rest
+(eclipses, stars, visibility, heliacal, heliocentric last); README
+links to the astro.com address. The two examples in the POD are run by
+t/chart.t: after a change of the examples, update their output in the POD.
+docs/perl-sweph.htm (GitHub Pages, https://aloistr.github.io/perl-sweph/)
+is regenerated with plain pod2html, without the bar.
+Version of a release of the module alone: 3.02.00_01 (Alois 18-dec-2026).
+
 ## Line endings
 
 lib/SwissEph.pm has CRLF line endings (also in git); keep them. All other files LF.

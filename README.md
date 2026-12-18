@@ -1,10 +1,12 @@
 # SwissEph Perl module
 
-version 3.02.00, for Swiss Ephemeris 3.02.00
+version 3.02.00_01, for Swiss Ephemeris 3.02.00
 
 The module gives access to all functions and constants of the Swiss Ephemeris
 C library that are exported in swephexp.h. Its version number is the same as
-the version of the Swiss Ephemeris for which it was made.
+the version of the Swiss Ephemeris for which it was made; a suffix _01, _02 ...
+marks a release of the module alone (fixes or documentation), for the same
+Swiss Ephemeris version.
 
 ## Introduction
 
@@ -15,7 +17,11 @@ that should be provided before the module is installed.
 
 ## Documentation
 
-Documentation is contained in file lib/SwissEph.pm in Perl's pod format.
+The documentation is on https://www.astro.com/swisseph/bindings/perl/ (latest
+release). It starts with a complete chart example (planets and houses), then the
+built-in asteroids, and then all other functions.
+
+The same documentation is contained in file lib/SwissEph.pm in Perl's pod format.
 
 It can be accessed with: 
 
@@ -23,7 +29,7 @@ perldoc lib/SwissEph.pm
 
 or, once the module is installed,  with
 
-perldoc -m SwissEph
+perldoc SwissEph
 
 ## Testing from command line
 
@@ -68,17 +74,17 @@ change or add data; it has priority over the built-in data
 ### Download
 
 Clone the repository, or download the source of a release as a tarball,
-which GitHub generates from the release tag, e.g. for version 3.02.00:
+which GitHub generates from the release tag, e.g. for version 3.02.00_01:
 
-https://github.com/aloistr/perl-sweph/archive/refs/tags/v3.02.00.tar.gz
+https://github.com/aloistr/perl-sweph/archive/refs/tags/v3.02.00_01.tar.gz
 
-It unpacks into the directory perl-sweph-3.02.00. All releases:
+It unpacks into the directory perl-sweph-3.02.00_01. All releases:
 https://github.com/aloistr/perl-sweph/releases
 
 ### On Linux, with dynamical library libswe.so
 
 The default installation expects a dynamical library libswe.so to be installed,
-which has to be of the same release version as the Perl module (3.02.00).
+which has to be of the Swiss Ephemeris release of the Perl module (3.02.00).
 
 Download the source code of Swiss Ephemeris 3 from its Github repo
 https://github.com/aloistr/swisseph3
