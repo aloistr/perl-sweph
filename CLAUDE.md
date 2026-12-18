@@ -90,7 +90,9 @@ lib/SwissEph.pm has CRLF line endings (also in git); keep them. All other files 
   fix of the hash keys of swe_utc_time_zone() (iyear_ou ...) and dtrue (dtru). 372 tests.
 - Built from the tag into /wwd/swisseph/bindings/perl (97K, 3 files; check_backlinks:
   0 pages without the bar); preview https://wwi.astro.ch/swisseph/bindings/perl/ .
-  Waiting for Alois's check and go for the rsync to wwx; then send se3work the index line.
+  rsync to wwx done 2026-12-18 20:11 (by Claude on Alois's request); www.astro.com/swisseph/
+  bindings/perl/ answers 200, same md5 as as80. Index line sent to se3work (session
+  "swisseph"); se3work rebuilds and publishes the overview page.
 - 3.02.00_01 NOT installed on as80, wwx, wwu (they run 3.02.00; the key fix concerns
   swe_utc_time_zone() and swe_orbit_max_min_true_distance(), not used in-house: grep of
   /www/atl, /home/astro, /home/se3work).
